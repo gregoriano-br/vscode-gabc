@@ -8,7 +8,22 @@
 		{ "include": "#gabc-syllable-controls" },
 		{ "include": "#gabc-syllable-other" },
 		{ "include": "#gabc-syllable-translation" },
-		{ "include": "#gabc-notes-region" }
+		{ "include": "#gabc-notes-region" },
+		{
+			"name": "meta.embedded.block.gabc.tex",
+			"begin": "\\\\gabcsnippet\{",
+			"end": "\}",
+			"contentName": "source.gabc.embedded.tex",
+			"patterns": [
+				{ "include": "#comments" },
+				{ "include": "#headers" },
+				{ "include": "#gabc-syllable-markup" },
+				{ "include": "#gabc-syllable-controls" },
+				{ "include": "#gabc-syllable-other" },
+				{ "include": "#gabc-syllable-translation" },
+				{ "include": "#gabc-notes-region" }
+			]
+		}
 	],
 	"repository": {
 		"comments": {
