@@ -82,7 +82,7 @@ function activate(context) {
     });
 
     // Command: Transpose Region Up
-    // Transposes all notes inside parentheses up by N diatonic steps (default: 1)
+    // Transposes all notes inside parentheses up by one diatonic step
     let transposeUp = vscode.commands.registerCommand('gabc.transposeRegionUp', async () => {
         const editor = vscode.window.activeTextEditor;
         if (!editor || editor.document.languageId !== 'gabc') {
@@ -95,11 +95,8 @@ function activate(context) {
             vscode.window.showInformationMessage('Select a region to transpose.');
             return;
         }
-        // Ask for number of steps
-        const input = await vscode.window.showInputBox({ prompt: 'How many diatonic steps up?', value: '1' });
-        const steps = parseInt(input) || 1;
         const transposed = text.replace(/\(([^)]+)\)/g, (match, notes) => {
-            return '(' + notes.replace(/[a-mA-M]/g, c => String.fromCharCode(c.charCodeAt(0) + steps)) + ')';
+            return '(' + notes.replace(/[a-mA-M]/g, c => String.fromCharCode(c.charCodeAt(0) + 1)) + ')';
         });
         editor.edit(editBuilder => {
             editBuilder.replace(selection, transposed);
@@ -108,7 +105,7 @@ function activate(context) {
     context.subscriptions.push(transposeUp);
 
     // Command: Transpose Region Down
-    // Transposes all notes inside parentheses down by N diatonic steps (default: 1)
+    // Transposes all notes inside parentheses down by one diatonic step
     let transposeDown = vscode.commands.registerCommand('gabc.transposeRegionDown', async () => {
         const editor = vscode.window.activeTextEditor;
         if (!editor || editor.document.languageId !== 'gabc') {
@@ -121,11 +118,8 @@ function activate(context) {
             vscode.window.showInformationMessage('Select a region to transpose.');
             return;
         }
-        // Ask for number of steps
-        const input = await vscode.window.showInputBox({ prompt: 'How many diatonic steps down?', value: '1' });
-        const steps = parseInt(input) || 1;
         const transposed = text.replace(/\(([^)]+)\)/g, (match, notes) => {
-            return '(' + notes.replace(/[a-mA-M]/g, c => String.fromCharCode(c.charCodeAt(0) - steps)) + ')';
+            return '(' + notes.replace(/[a-mA-M]/g, c => String.fromCharCode(c.charCodeAt(0) - 1)) + ')';
         });
         editor.edit(editBuilder => {
             editBuilder.replace(selection, transposed);

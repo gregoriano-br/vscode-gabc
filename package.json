@@ -26,17 +26,17 @@
 	"keybindings": [
 		{
 			"command": "gabc.transposeRegionUp",
-			"key": "ctrl+c ctrl+plus",
+			"key": "ctrl+alt+plus",
 			"when": "editorTextFocus && editorLangId == gabc"
 		},
 		{
 			"command": "gabc.transposeRegionDown",
-			"key": "ctrl+c ctrl+minus",
+			"key": "ctrl+alt+minus",
 			"when": "editorTextFocus && editorLangId == gabc"
 		},
 		{
 			"command": "gabc.fillParens",
-			"key": "ctrl+c f",
+			"key": "ctrl+alt+l",
 			"when": "editorTextFocus && editorLangId == gabc"
 		}
 	],
