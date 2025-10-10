@@ -18,11 +18,28 @@
 	"repository": {
 		"url": "https://github.com/gregoriano-br/vscode-gabc"
 	},
-    "main": "main.js",
-    "activationEvents": [
-        "onLanguage:gabc",
-        "onCommand:gabcsviewer.showGabcsPreview"
-    ],
+	"main": "main.js",
+	"activationEvents": [
+		"onLanguage:gabc",
+		"onCommand:gabcsviewer.showGabcsPreview"
+	],
+	"keybindings": [
+		{
+			"command": "gabc.transposeRegionUp",
+			"key": "ctrl+c ctrl+plus",
+			"when": "editorTextFocus && editorLangId == gabc"
+		},
+		{
+			"command": "gabc.transposeRegionDown",
+			"key": "ctrl+c ctrl+minus",
+			"when": "editorTextFocus && editorLangId == gabc"
+		},
+		{
+			"command": "gabc.fillParens",
+			"key": "ctrl+c f",
+			"when": "editorTextFocus && editorLangId == gabc"
+		}
+	],
 	"contributes": {
 		"languages": [
 			{
@@ -45,21 +62,33 @@
 			}
 		],
 		"commands": [
-            {
-                "command": "gabcsviewer.showGabcsPreview",
-                "title": "GABC: Show Preview",
-                "icon": "$(open-preview)"
-            }
+			{
+				"command": "gabcsviewer.showGabcsPreview",
+				"title": "GABC: Show Preview",
+				"icon": "$(open-preview)"
+			},
+			{
+				"command": "gabc.transposeRegionUp",
+				"title": "GABC: Transpose Region Up"
+			},
+			{
+				"command": "gabc.transposeRegionDown",
+				"title": "GABC: Transpose Region Down"
+			},
+			{
+				"command": "gabc.fillParens",
+				"title": "GABC: Fill Empty Parentheses"
+			}
 		],
 		"menus": {
-            "editor/title": [
-                {
-                    "when": "resourceExtname == .gabc",
-                    "command": "gabcsviewer.showGabcsPreview", 
-                    "group": "navigation"
-                }
-            ]
-        }
+			"editor/title": [
+				{
+					"when": "resourceExtname == .gabc",
+					"command": "gabcsviewer.showGabcsPreview",
+					"group": "navigation"
+				}
+			]
+		}
 	},
 	"__metadata": {
 		"size": 49988

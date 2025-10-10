@@ -80,6 +80,84 @@ function activate(context) {
             }
         }
     });
+
+    // Command: Transpose Region Up
+    // Transposes all notes inside parentheses up by N diatonic steps (default: 1)
+    let transposeUp = vscode.commands.registerCommand('gabc.transposeRegionUp', async () => {
+        const editor = vscode.window.activeTextEditor;
+        if (!editor || editor.document.languageId !== 'gabc') {
+            vscode.window.showInformationMessage('Please open a GABC file to use this command.');
+            return;
+        }
+        const selection = editor.selection;
+        const text = editor.document.getText(selection);
+        if (!text) {
+            vscode.window.showInformationMessage('Select a region to transpose.');
+            return;
+        }
+        // Ask for number of steps
+        const input = await vscode.window.showInputBox({ prompt: 'How many diatonic steps up?', value: '1' });
+        const steps = parseInt(input) || 1;
+        const transposed = text.replace(/\(([^)]+)\)/g, (match, notes) => {
+            return '(' + notes.replace(/[a-mA-M]/g, c => String.fromCharCode(c.charCodeAt(0) + steps)) + ')';
+        });
+        editor.edit(editBuilder => {
+            editBuilder.replace(selection, transposed);
+        });
+    });
+    context.subscriptions.push(transposeUp);
+
+    // Command: Transpose Region Down
+    // Transposes all notes inside parentheses down by N diatonic steps (default: 1)
+    let transposeDown = vscode.commands.registerCommand('gabc.transposeRegionDown', async () => {
+        const editor = vscode.window.activeTextEditor;
+        if (!editor || editor.document.languageId !== 'gabc') {
+            vscode.window.showInformationMessage('Please open a GABC file to use this command.');
+            return;
+        }
+        const selection = editor.selection;
+        const text = editor.document.getText(selection);
+        if (!text) {
+            vscode.window.showInformationMessage('Select a region to transpose.');
+            return;
+        }
+        // Ask for number of steps
+        const input = await vscode.window.showInputBox({ prompt: 'How many diatonic steps down?', value: '1' });
+        const steps = parseInt(input) || 1;
+        const transposed = text.replace(/\(([^)]+)\)/g, (match, notes) => {
+            return '(' + notes.replace(/[a-mA-M]/g, c => String.fromCharCode(c.charCodeAt(0) - steps)) + ')';
+        });
+        editor.edit(editBuilder => {
+            editBuilder.replace(selection, transposed);
+        });
+    });
+    context.subscriptions.push(transposeDown);
+
+    // Command: Fill Empty Parentheses
+    // Fills all empty parentheses in the selection with a user-provided note
+    let fillParens = vscode.commands.registerCommand('gabc.fillParens', async () => {
+        const editor = vscode.window.activeTextEditor;
+        if (!editor || editor.document.languageId !== 'gabc') {
+            vscode.window.showInformationMessage('Please open a GABC file to use this command.');
+            return;
+        }
+        const selection = editor.selection;
+        const text = editor.document.getText(selection);
+        if (!text) {
+            vscode.window.showInformationMessage('Select a region to fill.');
+            return;
+        }
+        const note = await vscode.window.showInputBox({ prompt: 'Note to fill empty parentheses with', value: 'g' });
+        if (!note) {
+            vscode.window.showInformationMessage('No note provided.');
+            return;
+        }
+        const filled = text.replace(/\(\)/g, `(${note})`);
+        editor.edit(editBuilder => {
+            editBuilder.replace(selection, filled);
+        });
+    });
+    context.subscriptions.push(fillParens);
 }
 
 /**
