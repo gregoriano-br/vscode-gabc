@@ -95,8 +95,18 @@ function activate(context) {
             vscode.window.showInformationMessage('Select a region to transpose.');
             return;
         }
+        // Transpose notes up, handling cyclic transitions: m->n, n->p, p->a
         const transposed = text.replace(/\(([^)]+)\)/g, (match, notes) => {
-            return '(' + notes.replace(/[a-mA-M]/g, c => String.fromCharCode(c.charCodeAt(0) + 1)) + ')';
+            return '(' + notes.replace(/[a-npA-NP]/g, c => {
+                // Lowercase
+                if (c === 'n') return 'p';
+                if (c === 'p') return 'a';
+                // Uppercase
+                if (c === 'N') return 'P';
+                if (c === 'P') return 'A';
+                // Default: next char
+                return String.fromCharCode(c.charCodeAt(0) + 1);
+            }) + ')';
         });
         editor.edit(editBuilder => {
             editBuilder.replace(selection, transposed);
@@ -118,8 +128,18 @@ function activate(context) {
             vscode.window.showInformationMessage('Select a region to transpose.');
             return;
         }
+        // Transpose notes down, handling cyclic transitions: a->p, p->n, n->m
         const transposed = text.replace(/\(([^)]+)\)/g, (match, notes) => {
-            return '(' + notes.replace(/[a-mA-M]/g, c => String.fromCharCode(c.charCodeAt(0) - 1)) + ')';
+            return '(' + notes.replace(/[a-npA-NP]/g, c => {
+                // Lowercase
+                if (c === 'a') return 'p';
+                if (c === 'p') return 'n';
+                // Uppercase
+                if (c === 'A') return 'P';
+                if (c === 'P') return 'N';
+                // Default: previous char
+                return String.fromCharCode(c.charCodeAt(0) - 1);
+            }) + ')';
         });
         editor.edit(editBuilder => {
             editBuilder.replace(selection, transposed);
