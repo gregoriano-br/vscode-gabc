@@ -27,7 +27,7 @@ jobs:
         run: npm install -g vsce
 
       - name: Package extension
-        run: node --no-deprecation $(which vsce) package
+        run: vsce package
         env:
           VSCE_PAT: ${{ secrets.VSCE_PAT }}
 
