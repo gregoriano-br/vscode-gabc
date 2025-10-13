@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gabc preview</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            /* Use VS Code's background color */
+            background-color: var(--vscode-editor-background);
+            color: var(--vscode-editor-foreground);
+        }
+
+        body {
+            font-family: var(--vscode-font-family);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            padding: 20px;
+            padding-bottom: 0;
+        }
+
+        iframe {
+            flex-grow: 1;
+            border: none;
+            width: 95%;
+        }
+
+        .metadata-container {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--vscode-editorGroup-border);
+        }
+
+        .metadata-item {
+            margin: 5px 0;
+            font-size: 0.9em;
+            color: var(--vscode-editor-foreground);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h1>${nameHtml}</h1>
+        <h3>Transcriber: ${transcriberHtml}</h3>
+    </div>
+    <iframe src="https://nabc.liturgiacantada.com.br/?gabc=${gabcForUrl}"></iframe>
+</body>
+
+</html>
