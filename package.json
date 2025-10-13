@@ -93,4 +93,8 @@
 	"__metadata": {
 		"size": 49988
 	}
+	,
+	"scripts": {
+		"test": "node test/grammar.test.js"
+	}
 }
