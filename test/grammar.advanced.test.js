@@ -7,35 +7,32 @@ const g = JSON.parse(raw);
 const nabcPatterns = g.repository['nabc-neums'].patterns;
 assert(Array.isArray(nabcPatterns), 'nabc-neums.patterns must be an array');
 
-// Build a map from short prefix name (first two letters) to pattern object (begin)
+// Build a map from pattern name to pattern object (use begin or match)
 const map = new Map();
 for (const p of nabcPatterns) {
-  if (!p.name || !p.begin) continue;
-  // prefix like "vi" from begin: "vi[1-9]?"
-  const m = /^([a-z]{2})/.exec(p.begin);
-  if (m) map.set(m[1], p);
+  if (!p.name) continue;
+  map.set(p.name, p);
 }
 
-// sample tokens to validate against the JS equivalent of the begin patterns
+// sample tokens to validate against the JS equivalent of the begin/match patterns
 const samples = [
-  {token: 'vi1', prefix: 'vi'},
-  {token: 'vs', prefix: 'vs'},
-  {token: 'pu3G', prefix: 'pu'},
-  {token: 'gr2hcn', prefix: 'gr'},
-  {token: 'ta', prefix: 'ta'},
-  {token: 'cl5~', prefix: 'cl'},
-  {token: 'pe1! ', prefix: 'pe'},
+  {token: 'vi1', patternName: 'keyword.control.nabc.virga.gabc'},
+  {token: 'vs', patternName: 'keyword.control.nabc.virga.strata.gabc'},
+  {token: 'pu3G', patternName: 'keyword.control.nabc.punctum.gabc'},
+  {token: 'gr2hcn', patternName: 'keyword.control.nabc.gravis.gabc'},
+  {token: 'ta', patternName: 'keyword.control.nabc.tractulus.gabc'},
+  {token: 'cl5~', patternName: 'keyword.control.nabc.clivis.gabc'},
+  {token: 'pe1!', patternName: 'keyword.control.nabc.pes.gabc'},
 ];
 
 for (const s of samples) {
-  const p = map.get(s.prefix);
-  assert(p, `pattern for prefix ${s.prefix} must exist`);
-  // convert the TextMate begin pattern to a JS regex (approx): remove escapes for readability
-  const begin = p.begin;
-  // create a simple regex by anchoring at start
-  const rx = new RegExp('^' + begin);
+  const p = map.get(s.patternName);
+  assert(p, `pattern ${s.patternName} must exist`);
+  const patternSource = p.begin || p.match;
+  assert(patternSource, `pattern ${s.patternName} must have begin or match`);
+  const rx = new RegExp('^' + patternSource);
   const matched = rx.test(s.token);
-  assert(matched, `token "${s.token}" should match begin pattern "${begin}"`);
+  assert(matched, `token "${s.token}" should match pattern "${patternSource}" for ${s.patternName}`);
 }
 
 console.log('Advanced grammar tests passed (basic begin-pattern matching).');

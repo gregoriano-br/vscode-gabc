@@ -19,7 +19,7 @@ assert(g.repository['nabc-neums'], 'nabc-neums should be present');
 // Check per-prefix nabc patterns exist (spot-check a few)
 const nabcPatterns = g.repository['nabc-neums'].patterns;
 assert(Array.isArray(nabcPatterns) && nabcPatterns.length > 0, 'nabc-neums.patterns must be a non-empty array');
-const prefixes = ['keyword.control.nabc.vi.gabc', 'keyword.control.nabc.pu.gabc', 'keyword.control.nabc.gr.gabc'];
+const prefixes = ['keyword.control.nabc.virga.gabc', 'keyword.control.nabc.punctum.gabc', 'keyword.control.nabc.gravis.gabc'];
 for (const p of prefixes) {
   const found = nabcPatterns.find(x => x.name === p);
   assert(found, `expected nabc pattern ${p} to exist`);

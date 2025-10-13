@@ -832,33 +832,6 @@
 		"nabc-neums": {
 			"patterns": [
 				{
-					"name": "keyword.control.nabc.vi.gabc",
-					"match": "vi[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
-					"captures": {
-						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
-						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
-						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
-					}
-				},
-				{
-					"name": "keyword.control.nabc.pu.gabc",
-					"match": "pu[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
-					"captures": {
-						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
-						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
-						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
-					}
-				},
-				{
-					"name": "keyword.control.nabc.gr.gabc",
-					"match": "gr[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
-					"captures": {
-						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
-						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
-						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
-					}
-				},
-				{
 					"name": "keyword.control.nabc.virga.gabc",
 					"match": "vi[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
 					"captures": {
