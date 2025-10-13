@@ -1,1776 +1,1251 @@
 {
-  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
-  "name": "GABC",
-  "patterns": [
-    {
-      "include": "#comments"
-    },
-    {
-      "include": "#headers"
-    },
-    {
-      "include": "#gabc-syllable-markup"
-    },
-    {
-      "include": "#gabc-syllable-controls"
-    },
-    {
-      "include": "#gabc-syllable-other"
-    },
-    {
-      "include": "#gabc-syllable-translation"
-    },
-    {
-      "include": "#gabc-notes-region"
-    }
-  ],
-  "repository": {
-    "comments": {
-      "patterns": [
-        {
-          "name": "comment.line.percentage.gabc",
-          "begin": "%",
-          "end": "$"
-        }
-      ]
-    },
-    "headers": {
-      "patterns": [
-        {
-          "name": "entity.header.gabc",
-          "match": "^([^:]+): *(.*);$",
-          "captures": {
-            "1": {
-              "name": "keyword.control.header.key.gabc"
-            },
-            "2": {
-              "name": "string.header.value.gabc"
-            }
-          }
-        }
-      ]
-    },
-    "latex-verbatim": {
-      "patterns": [
-        {
-          "name": "entity.name.function.latex.verbatim.gabc",
-          "match": "\\\\[a-zA-Z@]+"
-        }
-      ]
-    },
-    "gabc-syllable-markup": {
-      "patterns": [
-        {
-          "contentName": "markup.bold.syllable.gabc",
-          "begin": "(<)b(>)",
-          "end": "(</)b(>)",
-          "beginCaptures": {
-            "0": {
-              "name": "entity.name.tag.bold.syllable.open.gabc"
-            },
-            "1": {
-              "name": "punctuation.definition.tag.begin.bold.syllable.open.gabc"
-            },
-            "2": {
-              "name": "punctuation.definition.tag.end.bold.syllable.open.gabc"
-            }
-          },
-          "endCaptures": {
-            "0": {
-              "name": "entity.name.tag.bold.syllable.close.gabc"
-            },
-            "1": {
-              "name": "punctuation.definition.tag.begin.bold.syllable.close.gabc"
-            },
-            "2": {
-              "name": "punctuation.definition.tag.end.bold.syllable.close.gabc"
-            }
-          },
-          "patterns": [
-            {
-              "include": "#gabc-syllable-tag-content"
-            }
-          ]
-        },
-        {
-          "begin": "(<)c(>)",
-          "end": "(</)c(>)",
-          "beginCaptures": {
-            "0": {
-              "name": "string.colored.syllable.open.gabc"
-            },
-            "1": {
-              "name": "punctuation.definition.tag.begin.colored.syllable.open.gabc"
-            },
-            "2": {
-              "name": "punctuation.definition.tag.end.colored.syllable.open.gabc"
-            }
-          },
-          "endCaptures": {
-            "0": {
-              "name": "string.colored.syllable.close.gabc"
-            },
-            "1": {
-              "name": "punctuation.definition.tag.begin.colored.syllable.close.gabc"
-            },
-            "2": {
-              "name": "punctuation.definition.tag.end.colored.syllable.close.gabc"
-            }
-          },
-          "patterns": [
-            {
-              "include": "#gabc-syllable-tag-content"
-            }
-          ]
-        },
-        {
-          "contentName": "markup.italic.syllable.gabc",
-          "begin": "(<)i(>)",
-          "end": "(</)i(>)",
-          "beginCaptures": {
-            "0": {
-              "name": "entity.name.tag.italic.syllable.open.gabc"
-            },
-            "1": {
-              "name": "punctuation.definition.tag.begin.italic.syllable.open.gabc"
-            },
-            "2": {
-              "name": "punctuation.definition.tag.end.italic.syllable.open.gabc"
-            }
-          },
-          "endCaptures": {
-            "0": {
-              "name": "entity.name.tag.italic.syllable.close.gabc"
-            },
-            "1": {
-              "name": "punctuation.definition.tag.begin.italic.syllable.close.gabc"
-            },
-            "2": {
-              "name": "punctuation.definition.tag.end.italic.syllable.close.gabc"
-            }
-          },
-          "patterns": [
-            {
-              "include": "#gabc-syllable-tag-content"
-            }
-          ]
-        },
-        {
-          "begin": "(<)sc(>)",
-          "end": "(</)sc(>)",
-          "beginCaptures": {
-            "0": {
-              "name": "entity.name.tag.smallcaps.syllable.open.gabc"
-            },
-            "1": {
-              "name": "punctuation.definition.tag.begin.smallcaps.syllable.open.gabc"
-            },
-            "2": {
-              "name": "punctuation.definition.tag.end.smallcaps.syllable.open.gabc"
-            }
-          },
-          "endCaptures": {
-            "0": {
-              "name": "entity.name.tag.smallcaps.syllable.close.gabc"
-            },
-            "1": {
-              "name": "punctuation.definition.tag.begin.smallcaps.syllable.close.gabc"
-            },
-            "2": {
-              "name": "punctuation.definition.tag.end.smallcaps.syllable.close.gabc"
-            }
-          },
-          "patterns": [
-            {
-              "include": "#gabc-syllable-tag-content"
-            }
-          ]
-        },
-        {
-          "begin": "(<)tt(>)",
-          "end": "(</)tt(>)",
-          "beginCaptures": {
-            "0": {
-              "name": "entity.name.tag.teletype.syllable.open.gabc"
-            },
-            "1": {
-              "name": "punctuation.definition.tag.begin.teletype.syllable.open.gabc"
-            },
-            "2": {
-              "name": "punctuation.definition.tag.end.teletype.syllable.open.gabc"
-            }
-          },
-          "endCaptures": {
-            "0": {
-              "name": "entity.name.tag.teletype.syllable.close.gabc"
-            },
-            "1": {
-              "name": "punctuation.definition.tag.begin.teletype.syllable.close.gabc"
-            },
-            "2": {
-              "name": "punctuation.definition.tag.end.teletype.syllable.close.gabc"
-            }
-          },
-          "patterns": [
-            {
-              "include": "#gabc-syllable-markup"
-            },
-            {
-              "include": "#gabc-syllable-controls"
-            },
-            {
-              "include": "#gabc-syllable-other"
-            },
-            {
-              "include": "#gabc-syllable-translation"
-            }
-          ]
-        },
-        {
-          "contentName": "markup.underline.syllable.gabc",
-          "begin": "(<)ul(>)",
-          "end": "(</)ul(>)",
-          "beginCaptures": {
-            "0": {
-              "name": "entity.name.tag.underlined.syllable.open.gabc"
-            },
-            "1": {
-              "name": "punctuation.definition.tag.begin.underlined.syllable.open.gabc"
-            },
-            "2": {
-              "name": "punctuation.definition.tag.end.underlined.syllable.open.gabc"
-            }
-          },
-          "endCaptures": {
-            "0": {
-              "name": "entity.name.tag.underlined.syllable.close.gabc"
-            },
-            "1": {
-              "name": "punctuation.definition.tag.begin.underlined.syllable.close.gabc"
-            },
-            "2": {
-              "name": "punctuation.definition.tag.end.underlined.syllable.close.gabc"
-            }
-          },
-          "patterns": [
-            {
-              "include": "#gabc-syllable-tag-content"
-            }
-          ]
-        }
-      ]
-    },
-    "gabc-syllable-tag-content": {
-      "patterns": [
-        {
-          "include": "#gabc-syllable-markup"
-        },
-        {
-          "include": "#gabc-syllable-controls"
-        },
-        {
-          "include": "#gabc-syllable-other"
-        },
-        {
-          "include": "#gabc-syllable-translation"
-        }
-      ]
-    },
-    "gabc-syllable-controls": {
-      "patterns": [
-        {
-          "begin": "(<)clear(>)",
-          "end": "(</)clear(>)",
-          "beginCaptures": {
-            "0": {
-              "name": "entity.name.tag.clear.syllable.open.gabc"
-            },
-            "1": {
-              "name": "punctuation.definition.tag.begin.clear.syllable.open.gabc"
-            },
-            "2": {
-              "name": "punctuation.definition.tag.end.clear.syllable.open.gabc"
-            }
-          },
-          "endCaptures": {
-            "0": {
-              "name": "entity.name.tag.clear.syllable.close.gabc"
-            },
-            "1": {
-              "name": "punctuation.definition.tag.begin.clear.syllable.close.gabc"
-            },
-            "2": {
-              "name": "punctuation.definition.tag.end.clear.syllable.close.gabc"
-            }
-          },
-          "patterns": [
-            {
-              "include": "#gabc-syllable-markup"
-            },
-            {
-              "include": "#gabc-syllable-controls"
-            },
-            {
-              "include": "#gabc-syllable-other"
-            },
-            {
-              "include": "#gabc-syllable-translation"
-            },
-            {
-              "include": "#gabc-notes-region"
-            }
-          ]
-        },
-        {
-          "contentName": "markup.italic.elision.syllable.gabc",
-          "begin": "(<)e(>)",
-          "end": "(</)e(>)",
-          "beginCaptures": {
-            "0": {
-              "name": "entity.name.tag.elision.syllable.open.gabc"
-            },
-            "1": {
-              "name": "punctuation.definition.tag.begin.elision.syllable.open.gabc"
-            },
-            "2": {
-              "name": "punctuation.definition.tag.end.elision.syllable.open.gabc"
-            }
-          },
-          "endCaptures": {
-            "0": {
-              "name": "entity.name.tag.elision.syllable.close.gabc"
-            },
-            "1": {
-              "name": "punctuation.definition.tag.begin.elision.syllable.open.gabc"
-            },
-            "2": {
-              "name": "punctuation.definition.tag.end.elision.syllable.open.gabc"
-            }
-          },
-          "patterns": [
-            {
-              "include": "#gabc-syllable-markup"
-            },
-            {
-              "include": "#gabc-syllable-controls"
-            },
-            {
-              "include": "#gabc-syllable-other"
-            },
-            {
-              "include": "#gabc-syllable-translation"
-            }
-          ]
-        },
-        {
-          "begin": "(<)eu(>)",
-          "end": "(</)eu(>)",
-          "beginCaptures": {
-            "0": {
-              "name": "entity.name.tag.euouae.syllable.open.gabc"
-            },
-            "1": {
-              "name": "punctuation.definition.tag.begin.euouae.syllable.open.gabc"
-            },
-            "2": {
-              "name": "punctuation.definition.tag.end.euouae.syllable.open.gabc"
-            }
-          },
-          "endCaptures": {
-            "0": {
-              "name": "entity.name.tag.euouae.syllable.close.gabc"
-            },
-            "1": {
-              "name": "punctuation.definition.tag.begin.euouae.syllable.close.gabc"
-            },
-            "2": {
-              "name": "punctuation.definition.tag.end.euouae.syllable.close.gabc"
-            }
-          },
-          "patterns": [
-            {
-              "include": "#gabc-syllable-markup"
-            },
-            {
-              "include": "#gabc-syllable-controls"
-            },
-            {
-              "include": "#gabc-syllable-other"
-            },
-            {
-              "include": "#gabc-syllable-translation"
-            },
-            {
-              "include": "#gabc-notes-region"
-            }
-          ]
-        },
-        {
-          "begin": "(<)nlba(>)",
-          "end": "(</)nlba(>)",
-          "beginCaptures": {
-            "0": {
-              "name": "entity.name.tag.no-line-break.syllable.open.gabc"
-            },
-            "1": {
-              "name": "punctuation.definition.tag.begin.no-line-break.syllable.open.gabc"
-            },
-            "2": {
-              "name": "punctuation.definition.tag.end.no-line-break.syllable.open.gabc"
-            }
-          },
-          "endCaptures": {
-            "0": {
-              "name": "entity.name.tag.no-line-break.syllable.close.gabc"
-            },
-            "1": {
-              "name": "punctuation.definition.tag.begin.no-line-break.syllable.close.gabc"
-            },
-            "2": {
-              "name": "punctuation.definition.tag.end.no-line-break.syllable.close.gabc"
-            }
-          },
-          "patterns": [
-            {
-              "include": "#gabc-syllable-markup"
-            },
-            {
-              "include": "#gabc-syllable-controls"
-            },
-            {
-              "include": "#gabc-syllable-other"
-            },
-            {
-              "include": "#gabc-syllable-translation"
-            },
-            {
-              "include": "#gabc-notes-region"
-            }
-          ]
-        },
-        {
-          "name": "entity.name.tag.protrusion.syllable.gabc",
-          "match": "(<)pr(:.?[0-9])?(/?>)",
-          "captures": {
-            "1": {
-              "name": "punctuation.definition.tag.begin.protrusion.syllable.gabc"
-            },
-            "3": {
-              "name": "punctuation.definition.tag.end.protrusion.syllable.gabc"
-            }
-          }
-        }
-      ]
-    },
-    "gabc-syllable-other": {
-      "patterns": [
-        {
-          "contentName": "string.above-lines-text.syllable.gabc",
-          "begin": "(<)alt(>)",
-          "end": "(</)alt(>)",
-          "beginCaptures": {
-            "0": {
-              "name": "entity.name.tag.above-lines-text.syllable.open.gabc"
-            },
-            "1": {
-              "name": "punctuation.definition.tag.begin.above-lines-text.syllable.open.gabc"
-            },
-            "2": {
-              "name": "punctuation.definition.tag.end.above-lines-text.syllable.open.gabc"
-            }
-          },
-          "endCaptures": {
-            "0": {
-              "name": "entity.name.tag.above-lines-text.syllable.close.gabc"
-            },
-            "1": {
-              "name": "punctuation.definition.tag.begin.above-lines-text.syllable.close.gabc"
-            },
-            "2": {
-              "name": "punctuation.definition.tag.end.above-lines-text.syllable.close.gabc"
-            }
-          }
-        },
-        {
-          "contentName": "string.special.syllable.gabc",
-          "begin": "(<)sp(>)",
-          "end": "(</)sp(>)",
-          "beginCaptures": {
-            "0": {
-              "name": "entity.name.tag.special.syllable.open.gabc"
-            },
-            "1": {
-              "name": "punctuation.definition.tag.begin.special.syllable.open.gabc"
-            },
-            "2": {
-              "name": "punctuation.definition.tag.end.special.syllable.open.gabc"
-            }
-          },
-          "endCaptures": {
-            "0": {
-              "name": "entity.name.tag.special.syllable.close.gabc"
-            },
-            "1": {
-              "name": "punctuation.definition.tag.begin.special.syllable.close.gabc"
-            },
-            "2": {
-              "name": "punctuation.definition.tag.end.special.syllable.close.gabc"
-            }
-          }
-        },
-        {
-          "begin": "(<)v(>)",
-          "end": "(</)v(>)",
-          "beginCaptures": {
-            "0": {
-              "name": "entity.name.tag.verbatim.syllable.open.gabc"
-            },
-            "1": {
-              "name": "punctuation.definition.tag.begin.verbatim.syllable.open.gabc"
-            },
-            "2": {
-              "name": "punctuation.definition.tag.end.verbatim.syllable.open.gabc"
-            }
-          },
-          "endCaptures": {
-            "0": {
-              "name": "entity.name.tag.verbatim.syllable.close.gabc"
-            },
-            "1": {
-              "name": "punctuation.definition.tag.begin.verbatim.syllable.close.gabc"
-            },
-            "2": {
-              "name": "punctuation.definition.tag.end.verbatim.syllable.close.gabc"
-            }
-          },
-          "patterns": [
-            {
-              "include": "#latex-verbatim"
-            }
-          ]
-        }
-      ]
-    },
-    "gabc-syllable-translation": {
-      "patterns": [
-        {
-          "name": "string.translation.syllable.gabc",
-          "begin": "\\[",
-          "end": "\\]",
-          "beginCaptures": {
-            "0": {
-              "name": "string.translation.syllable.open.gabc"
-            }
-          },
-          "endCaptures": {
-            "0": {
-              "name": "string.translation.syllable.close.gabc"
-            }
-          }
-        }
-      ]
-    },
-    "gabc-notes-region": {
-      "patterns": [
-        {
-          "name": "region.notes.gabc",
-          "begin": "\\(",
-          "end": "\\)",
-          "beginCaptures": {
-            "0": {
-              "name": "region.notes.open.gabc"
-            }
-          },
-          "endCaptures": {
-            "0": {
-              "name": "region.notes.close.gabc"
-            }
-          },
-          "patterns": [
-            {
-              "include": "#gabc-notes"
-            },
-            {
-              "include": "#nabc-region"
-            }
-          ]
-        }
-      ]
-    },
-    "gabc-notes-fusible-region": {
-      "patterns": [
-        {
-          "name": "region.notes.fusible.gabc",
-          "begin": "@\\[",
-          "end": "\\]",
-          "beginCaptures": {
-            "0": {
-              "name": "keyword.control.notes.fusible.open.gabc"
-            }
-          },
-          "endCaptures": {
-            "0": {
-              "name": "keyword.control.notes.fusible.close.gabc"
-            }
-          },
-          "patterns": [
-            {
-              "include": "#gabc-notes"
-            }
-          ]
-        }
-      ]
-    },
-    "gabc-notes": {
-      "patterns": [
-        {
-          "include": "#gabc-notes-spacing"
-        },
-        {
-          "include": "#gabc-notes-additional-symbols"
-        },
-        {
-          "include": "#gabc-notes-separation-bars"
-        },
-        {
-          "include": "#gabc-notes-clefs"
-        },
-        {
-          "include": "#gabc-notes-line-breaks"
-        },
-        {
-          "include": "#gabc-notes-choral-signs"
-        },
-        {
-          "include": "#gabc-notes-braces"
-        },
-        {
-          "include": "#gabc-notes-stem-length"
-        },
-        {
-          "include": "#gabc-notes-custom-ledger-lines"
-        },
-        {
-          "include": "#gabc-notes-slurs"
-        },
-        {
-          "include": "#gabc-notes-horizontal-episema-tuning"
-        },
-        {
-          "include": "#gabc-notes-above-lines-text"
-        },
-        {
-          "include": "#gabc-notes-macros"
-        },
-        {
-          "name": "variable.parameter.symbol.custos.gabc",
-          "match": "[a-np]\\+"
-        },
-        {
-          "name": "variable.parameter.note.accident.sharp.gabc",
-          "match": "[a-np]#"
-        },
-        {
-          "name": "variable.parameter.note.accident.flat.gabc",
-          "match": "[a-np]x"
-        },
-        {
-          "name": "variable.parameter.note.accident.natural.gabc",
-          "match": "[a-np]y"
-        },
-        {
-          "name": "constant.character.note.pitch.gabc",
-          "match": "[a-np]"
-        },
-        {
-          "name": "constant.character.note.pitch.punctum-inclinatum.gabc",
-          "match": "[A-NP]([012]?)",
-          "captures": {
-            "1": {
-              "name": "constant.numeric.note.pitch.punctum-inclinatum.leaning.gabc"
-            }
-          }
-        },
-        {
-          "name": "variable.parameter.note.shape.oriscus.gabc",
-          "match": "o([01]?)",
-          "captures": {
-            "1": {
-              "name": "constant.numeric.note.shape.oriscus.variant.gabc"
-            }
-          }
-        },
-        {
-          "name": "variable.parameter.note.shape.oriscus.scapus.gabc",
-          "match": "O([01]?)",
-          "captures": {
-            "1": {
-              "name": "constant.numeric.note.shape.oriscus.variant.gabc"
-            }
-          }
-        },
-        {
-          "name": "variable.parameter.note.shape.pes.quadratum.gabc",
-          "match": "q"
-        },
-        {
-          "name": "variable.parameter.note.shape.quilisma.gabc",
-          "match": "w"
-        },
-        {
-          "name": "variable.parameter.note.shape.quilisma.quadratum.gabc",
-          "match": "W"
-        },
-        {
-          "name": "variable.parameter.note.shape.trivirga.gabc",
-          "match": "vvv"
-        },
-        {
-          "name": "variable.parameter.note.shape.bivirga.gabc",
-          "match": "vv"
-        },
-        {
-          "name": "variable.parameter.note.shape.virga.gabc",
-          "match": "v"
-        },
-        {
-          "name": "variable.parameter.note.shape.virga.reversa.gabc",
-          "match": "V"
-        },
-        {
-          "name": "variable.parameter.note.shape.tristropha.gabc",
-          "match": "sss"
-        },
-        {
-          "name": "variable.parameter.note.shape.distropha.gabc",
-          "match": "ss"
-        },
-        {
-          "name": "variable.parameter.note.shape.stropha.gabc",
-          "match": "s"
-        },
-        {
-          "name": "variable.parameter.note.shape.liquescent.deminutus.gabc",
-          "match": "~"
-        },
-        {
-          "name": "variable.parameter.note.shape.liquescent.augmented.gabc",
-          "match": ">"
-        },
-        {
-          "name": "variable.parameter.note.shape.liquescent.diminished.gabc",
-          "match": "<"
-        },
-        {
-          "name": "variable.parameter.note.shape.linea.gabc",
-          "match": "="
-        },
-        {
-          "name": "variable.parameter.note.shape.cavum.surrounded.gabc",
-          "match": "r0"
-        },
-        {
-          "name": "variable.parameter.note.shape.cavum.gabc",
-          "match": "r"
-        },
-        {
-          "name": "variable.parameter.note.shape.quadratum.surrounded.gabc",
-          "match": "R"
-        },
-        {
-          "name": "variable.parameter.note.shape.initio-debilis.gabc",
-          "match": "-"
-        },
-        {
-          "name": "keyword.control.note.fusion.gabc",
-          "match": "@"
-        }
-      ]
-    },
-    "gabc-notes-spacing": {
-      "patterns": [
-        {
-          "contentName": "constant.numeric.spacing.factored.gabc",
-          "begin": "/\\[",
-          "end": "\\]",
-          "beginCaptures": {
-            "0": {
-              "name": "variable.parameter.spacing.factored.open.gabc"
-            }
-          },
-          "endCaptures": {
-            "0": {
-              "name": "variable.parameter.spacing.factored.close.gabc"
-            }
-          }
-        },
-        {
-          "name": "variable.parameter.spacing.half.same-neume.gabc",
-          "match": "/0"
-        },
-        {
-          "name": "variable.parameter.spacing.small.same-neume.gabc",
-          "match": "/!"
-        },
-        {
-          "name": "variable.parameter.spacing.medium.gabc",
-          "match": "//"
-        },
-        {
-          "name": "variable.parameter.spacing.small.gabc",
-          "match": "/"
-        },
-        {
-          "name": "variable.parameter.spacing.non-breaking.gabc",
-          "match": "! "
-        },
-        {
-          "name": "variable.parameter.spacing.zero.gabc",
-          "match": "!"
-        }
-      ]
-    },
-    "gabc-notes-additional-symbols": {
-      "patterns": [
-        {
-          "name": "variable.parameter.symbol.punctum-mora-vocis.gabc",
-          "match": "\\."
-        },
-        {
-          "name": "variable.parameter.symbol.episema.gabc",
-          "match": "_[0-5]*"
-        },
-        {
-          "name": "variable.parameter.symbol.ictus.gabc",
-          "match": "'[01]?"
-        },
-        {
-          "name": "variable.parameter.symbol.accent.above.gabc",
-          "match": "r1"
-        },
-        {
-          "name": "variable.parameter.symbol.accent.grave.above.gabc",
-          "match": "r2"
-        },
-        {
-          "name": "variable.parameter.symbol.circle.above.gabc",
-          "match": "r3"
-        },
-        {
-          "name": "variable.parameter.symbol.semicircle.lower.above.gabc",
-          "match": "r4"
-        },
-        {
-          "name": "variable.parameter.symbol.semicircle.upper.above.gabc",
-          "match": "r5"
-        },
-        {
-          "name": "variable.parameter.symbol.musica.ficta.flat.gabc",
-          "match": "r6"
-        },
-        {
-          "name": "variable.parameter.symbol.musica.ficta.natural.gabc",
-          "match": "r7"
-        },
-        {
-          "name": "variable.parameter.symbol.musica.ficta.sharp.gabc",
-          "match": "r8"
-        }
-      ]
-    },
-    "gabc-notes-separation-bars": {
-      "patterns": [
-        {
-          "name": "punctuation.separator.virgula.gabc",
-          "match": "`0?"
-        },
-        {
-          "name": "punctuation.separator.divisio.minimis.gabc",
-          "match": "\\^0?"
-        },
-        {
-          "name": "punctuation.separator.divisio.minima.gabc",
-          "match": ",[0_]?"
-        },
-        {
-          "name": "punctuation.separator.divisio.minor.gabc",
-          "match": ";[1-6]?"
-        },
-        {
-          "name": "punctuation.separator.divisio.finalis.gabc",
-          "match": "::"
-        },
-        {
-          "name": "punctuation.separator.divisio.maior.gabc",
-          "match": ":\\??"
-        }
-      ]
-    },
-    "gabc-notes-clefs": {
-      "patterns": [
-        {
-          "name": "keyword.control.clef.gabc",
-          "match": "[cf]b?([1-5])",
-          "captures": {
-            "1": {
-              "name": "constant.numeric.clef.position.gabc"
-            }
-          }
-        }
-      ]
-    },
-    "gabc-notes-line-breaks": {
-      "patterns": [
-        {
-          "name": "entity.name.function.break.justified.forced-custos.gabc",
-          "match": "z\\+"
-        },
-        {
-          "name": "entity.name.function.break.justified.no-custos.gabc",
-          "match": "z\\-"
-        },
-        {
-          "name": "entity.name.function.break.justified.gabc",
-          "match": "z"
-        },
-        {
-          "name": "entity.name.function.break.ragged.forced-custos.gabc",
-          "match": "Z\\+"
-        },
-        {
-          "name": "entity.name.function.break.ragged.no-custos.gabc",
-          "match": "Z\\-"
-        },
-        {
-          "name": "entity.name.function.break.ragged.gabc",
-          "match": "Z"
-        }
-      ]
-    },
-    "gabc-notes-choral-signs": {
-      "patterns": [
-        {
-          "contentName": "string.choral.sign.gabc",
-          "begin": "\\[ch:",
-          "end": "\\]",
-          "beginCaptures": {
-            "0": {
-              "name": "entity.name.class.choral.sign.open.gabc"
-            }
-          },
-          "endCaptures": {
-            "0": {
-              "name": "entity.name.class.choral.sign.close.gabc"
-            }
-          }
-        },
-        {
-          "contentName": "string.choral.sign.nabc.gabc",
-          "begin": "\\[cn:",
-          "end": "\\]",
-          "beginCaptures": {
-            "0": {
-              "name": "entity.name.class.choral.sign.nabc.open.gabc"
-            }
-          },
-          "endCaptures": {
-            "0": {
-              "name": "entity.name.class.choral.sign.nabc.close.gabc"
-            }
-          }
-        }
-      ]
-    },
-    "gabc-notes-braces": {
-      "patterns": [
-        {
-          "contentName": "string.brace.rounded.over.gabc",
-          "begin": "\\[ob:",
-          "end": "\\]",
-          "beginCaptures": {
-            "0": {
-              "name": "entity.name.class.brace.rounded.over.open.gabc"
-            }
-          },
-          "endCaptures": {
-            "0": {
-              "name": "entity.name.class.brace.rounded.over.close.gabc"
-            }
-          }
-        },
-        {
-          "contentName": "string.brace.rounded.under.gabc",
-          "begin": "\\[ub:",
-          "end": "\\]",
-          "beginCaptures": {
-            "0": {
-              "name": "entity.name.class.brace.rounded.under.open.gabc"
-            }
-          },
-          "endCaptures": {
-            "0": {
-              "name": "entity.name.class.brace.rounded.under.close.gabc"
-            }
-          }
-        },
-        {
-          "contentName": "string.brace.curly.over.gabc",
-          "begin": "\\[ocb:",
-          "end": "\\]",
-          "beginCaptures": {
-            "0": {
-              "name": "entity.name.class.brace.curly.over.open.gabc"
-            }
-          },
-          "endCaptures": {
-            "0": {
-              "name": "entity.name.class.brace.curly.over.close.gabc"
-            }
-          }
-        },
-        {
-          "contentName": "string.brace.curly.accented.over.gabc",
-          "begin": "\\[ocba:",
-          "end": "\\]",
-          "beginCaptures": {
-            "0": {
-              "name": "entity.name.class.brace.curly.accented.over.open.gabc"
-            }
-          },
-          "endCaptures": {
-            "0": {
-              "name": "entity.name.class.brace.curly.accented.over.close.gabc"
-            }
-          }
-        }
-      ]
-    },
-    "gabc-notes-stem-length": {
-      "patterns": [
-        {
-          "name": "entity.name.class.stem.long.gabc",
-          "match": "\\[ll:1]"
-        },
-        {
-          "name": "entity.name.class.stem.short.gabc",
-          "match": "\\[ll:0]"
-        }
-      ]
-    },
-    "gabc-notes-custom-ledger-lines": {
-      "patterns": [
-        {
-          "contentName": "string.custom-ledger-line.over.gabc",
-          "begin": "\\[oll:",
-          "end": "\\]",
-          "beginCaptures": {
-            "0": {
-              "name": "entity.name.class.custom-ledger-line.over.open.gabc"
-            }
-          },
-          "endCaptures": {
-            "0": {
-              "name": "entity.name.class.custom-ledger-line.over.close.gabc"
-            }
-          }
-        },
-        {
-          "contentName": "string.custom-ledger-line.under.gabc",
-          "begin": "\\[ull:",
-          "end": "\\]",
-          "beginCaptures": {
-            "0": {
-              "name": "entity.name.class.custom-ledger-line.under.open.gabc"
-            }
-          },
-          "endCaptures": {
-            "0": {
-              "name": "entity.name.class.custom-ledger-line.under.close.gabc"
-            }
-          }
-        }
-      ]
-    },
-    "gabc-notes-slurs": {
-      "patterns": [
-        {
-          "contentName": "string.slur.over.gabc",
-          "begin": "\\[oslur:",
-          "end": "\\]",
-          "beginCaptures": {
-            "0": {
-              "name": "entity.name.class.slur.over.open.gabc"
-            }
-          },
-          "endCaptures": {
-            "0": {
-              "name": "entity.name.class.slur.over.close.gabc"
-            }
-          }
-        },
-        {
-          "contentName": "string.slur.under.gabc",
-          "begin": "\\[uslur:",
-          "end": "\\]",
-          "beginCaptures": {
-            "0": {
-              "name": "entity.name.class.slur.under.open.gabc"
-            }
-          },
-          "endCaptures": {
-            "0": {
-              "name": "entity.name.class.slur.under.close.gabc"
-            }
-          }
-        }
-      ]
-    },
-    "gabc-notes-horizontal-episema-tuning": {
-      "patterns": [
-        {
-          "contentName": "string.episema.over.gabc",
-          "begin": "\\[oh:?",
-          "end": "\\]",
-          "beginCaptures": {
-            "0": {
-              "name": "entity.name.class.episema.over.open.gabc"
-            }
-          },
-          "endCaptures": {
-            "0": {
-              "name": "entity.name.class.episema.over.close.gabc"
-            }
-          }
-        },
-        {
-          "contentName": "string.episema.under.gabc",
-          "begin": "\\[uh:?",
-          "end": "\\]",
-          "beginCaptures": {
-            "0": {
-              "name": "entity.name.class.episema.under.open.gabc"
-            }
-          },
-          "endCaptures": {
-            "0": {
-              "name": "entity.name.class.episema.under.close.gabc"
-            }
-          }
-        }
-      ]
-    },
-    "gabc-notes-above-lines-text": {
-      "patterns": [
-        {
-          "contentName": "string.above-lines-text.gabc",
-          "begin": "\\[alt:",
-          "end": "\\]",
-          "beginCaptures": {
-            "0": {
-              "name": "entity.name.class.above-lines-text.open.gabc"
-            }
-          },
-          "endCaptures": {
-            "0": {
-              "name": "entity.name.class.above-lines-text.close.gabc"
-            }
-          }
-        }
-      ]
-    },
-    "gabc-notes-verbatim": {
-      "patterns": [
-        {
-          "contentName": "other.verbatim.note.gabc",
-          "begin": "\\[nv:",
-          "end": "\\]",
-          "beginCaptures": {
-            "0": {
-              "name": "entity.name.class.verbatim.note.open.gabc"
-            }
-          },
-          "endCaptures": {
-            "0": {
-              "name": "entity.name.class.verbatim.note.close.gabc"
-            }
-          },
-          "patterns": [
-            {
-              "include": "#latex-verbatim"
-            }
-          ]
-        },
-        {
-          "contentName": "other.verbatim.glyph.gabc",
-          "begin": "\\[gv:",
-          "end": "\\]",
-          "beginCaptures": {
-            "0": {
-              "name": "entity.name.class.verbatim.glyph.open.gabc"
-            }
-          },
-          "endCaptures": {
-            "0": {
-              "name": "entity.name.class.verbatim.glyph.close.gabc"
-            }
-          },
-          "patterns": [
-            {
-              "include": "#latex-verbatim"
-            }
-          ]
-        },
-        {
-          "contentName": "other.verbatim.element.gabc",
-          "begin": "\\[ev:",
-          "end": "\\]",
-          "beginCaptures": {
-            "0": {
-              "name": "entity.name.class.verbatim.element.open.gabc"
-            }
-          },
-          "endCaptures": {
-            "0": {
-              "name": "entity.name.class.verbatim.element.close.gabc"
-            }
-          },
-          "patterns": [
-            {
-              "include": "#latex-verbatim"
-            }
-          ]
-        }
-      ]
-    },
-    "gabc-notes-macros": {
-      "patterns": [
-        {
-          "name": "constant.numeric.macro.note.gabc",
-          "begin": "\\[nm",
-          "end": "\\]",
-          "beginCaptures": {
-            "0": {
-              "name": "entity.name.function.macro.note.open.gabc"
-            }
-          },
-          "endCaptures": {
-            "0": {
-              "name": "entity.name.function.macro.note.close.gabc"
-            }
-          }
-        },
-        {
-          "name": "constant.numeric.macro.glyph.gabc",
-          "begin": "\\[gm",
-          "end": "\\]",
-          "beginCaptures": {
-            "0": {
-              "name": "entity.name.function.macro.glyph.open.gabc"
-            }
-          },
-          "endCaptures": {
-            "0": {
-              "name": "entity.name.function.macro.glyph.close.gabc"
-            }
-          }
-        },
-        {
-          "name": "constant.numeric.macro.element.gabc",
-          "begin": "\\[em",
-          "end": "\\]",
-          "beginCaptures": {
-            "0": {
-              "name": "entity.name.function.macro.element.open.gabc"
-            }
-          },
-          "endCaptures": {
-            "0": {
-              "name": "entity.name.function.macro.element.close.gabc"
-            }
-          }
-        }
-      ]
-    },
-    "nabc-region": {
-      "name": "region.nabc.gabc",
-      "match": "\\|([a-zA-Z0-9->!~/`]+)\\|?",
-      "captures": {
-        "0": {
-          "name": "other.nabc.toggle.gabc"
-        },
-        "1": {
-          "patterns": [
-            {
-              "include": "#nabc-neums"
-            },
-            {
-              "include": "#nabc-subpunctis-prepunctis"
-            },
-            {
-              "include": "#nabc-significant-letters"
-            },
-            {
-              "include": "#nabc-spacing"
-            }
-          ]
-        }
-      }
-    },
-    "nabc-neums": {
-      "patterns": [
-        {
-          "name": "keyword.control.nabc.vi.gabc",
-          "begin": "vi[1-9]?",
-          "beginCaptures": {"0": {"name": "keyword.control.nabc.vi.open.gabc"}},
-          "end": "(?=(?:\\s|\\||\\]|$|[GMS>~-]|h[a-np]|!))",
-          "patterns": [
-            {"include": "#nabc-glyph-modifiers"},
-            {"include": "#nabc-pitch"},
-            {"include": "#nabc-glyph-modifiers"}
-          ]
-        },
-        {
-          "name": "keyword.control.nabc.vs.gabc",
-          "begin": "vs[1-9]?",
-          "beginCaptures": {"0": {"name": "keyword.control.nabc.vs.open.gabc"}},
-          "end": "(?=(?:\\s|\\||\\]|$|[GMS>~-]|h[a-np]|!))",
-          "patterns": [
-            {"include": "#nabc-glyph-modifiers"},
-            {"include": "#nabc-pitch"},
-            {"include": "#nabc-glyph-modifiers"}
-          ]
-        },
-        {
-          "name": "keyword.control.nabc.pu.gabc",
-          "begin": "pu[1-9]?",
-          "beginCaptures": {"0": {"name": "keyword.control.nabc.pu.open.gabc"}},
-          "end": "(?=(?:\\s|\\||\\]|$|[GMS>~-]|h[a-np]|!))",
-          "patterns": [
-            {"include": "#nabc-glyph-modifiers"},
-            {"include": "#nabc-pitch"},
-            {"include": "#nabc-glyph-modifiers"}
-          ]
-        },
-        {
-          "name": "keyword.control.nabc.gr.gabc",
-          "begin": "gr[1-9]?",
-          "beginCaptures": {"0": {"name": "keyword.control.nabc.gr.open.gabc"}},
-          "end": "(?=(?:\\s|\\||\\]|$|[GMS>~-]|h[a-np]|!))",
-          "patterns": [
-            {"include": "#nabc-glyph-modifiers"},
-            {"include": "#nabc-pitch"},
-            {"include": "#nabc-glyph-modifiers"}
-          ]
-        },
-        {
-          "name": "keyword.control.nabc.ta.gabc",
-          "begin": "ta[1-9]?",
-          "beginCaptures": {"0": {"name": "keyword.control.nabc.ta.open.gabc"}},
-          "end": "(?=(?:\\s|\\||\\]|$|[GMS>~-]|h[a-np]|!))",
-          "patterns": [
-            {"include": "#nabc-glyph-modifiers"},
-            {"include": "#nabc-pitch"},
-            {"include": "#nabc-glyph-modifiers"}
-          ]
-        },
-        {
-          "name": "keyword.control.nabc.cl.gabc",
-          "begin": "cl[1-9]?",
-          "beginCaptures": {"0": {"name": "keyword.control.nabc.cl.open.gabc"}},
-          "end": "(?=(?:\\s|\\||\\]|$|[GMS>~-]|h[a-np]|!))",
-          "patterns": [
-            {"include": "#nabc-glyph-modifiers"},
-            {"include": "#nabc-pitch"},
-            {"include": "#nabc-glyph-modifiers"}
-          ]
-        },
-        {
-          "name": "keyword.control.nabc.pe.gabc",
-          "begin": "pe[1-9]?",
-          "beginCaptures": {"0": {"name": "keyword.control.nabc.pe.open.gabc"}},
-          "end": "(?=(?:\\s|\\||\\]|$|[GMS>~-]|h[a-np]|!))",
-          "patterns": [
-            {"include": "#nabc-glyph-modifiers"},
-            {"include": "#nabc-pitch"},
-            {"include": "#nabc-glyph-modifiers"}
-          ]
-        },
-        {
-          "name": "keyword.control.nabc.pq.gabc",
-          "begin": "pq[1-9]?",
-          "beginCaptures": {"0": {"name": "keyword.control.nabc.pq.open.gabc"}},
-          "end": "(?=(?:\\s|\\||\\]|$|[GMS>~-]|h[a-np]|!))",
-          "patterns": [
-            {"include": "#nabc-glyph-modifiers"},
-            {"include": "#nabc-pitch"},
-            {"include": "#nabc-glyph-modifiers"}
-          ]
-        },
-        {
-          "name": "keyword.control.nabc.pt.gabc",
-          "begin": "pt[1-9]?",
-          "beginCaptures": {"0": {"name": "keyword.control.nabc.pt.open.gabc"}},
-          "end": "(?=(?:\\s|\\||\\]|$|[GMS>~-]|h[a-np]|!))",
-          "patterns": [
-            {"include": "#nabc-glyph-modifiers"},
-            {"include": "#nabc-pitch"},
-            {"include": "#nabc-glyph-modifiers"}
-          ]
-        },
-        {
-          "name": "keyword.control.nabc.po.gabc",
-          "begin": "po[1-9]?",
-          "beginCaptures": {"0": {"name": "keyword.control.nabc.po.open.gabc"}},
-          "end": "(?=(?:\\s|\\||\\]|$|[GMS>~-]|h[a-np]|!))",
-          "patterns": [
-            {"include": "#nabc-glyph-modifiers"},
-            {"include": "#nabc-pitch"},
-            {"include": "#nabc-glyph-modifiers"}
-          ]
-        },
-        {
-          "name": "keyword.control.nabc.pf.gabc",
-          "begin": "pf[1-9]?",
-          "beginCaptures": {"0": {"name": "keyword.control.nabc.pf.open.gabc"}},
-          "end": "(?=(?:\\s|\\||\\]|$|[GMS>~-]|h[a-np]|!))",
-          "patterns": [
-            {"include": "#nabc-glyph-modifiers"},
-            {"include": "#nabc-pitch"},
-            {"include": "#nabc-glyph-modifiers"}
-          ]
-        },
-        {
-          "name": "keyword.control.nabc.to.gabc",
-          "begin": "to[1-9]?",
-          "beginCaptures": {"0": {"name": "keyword.control.nabc.to.open.gabc"}},
-          "end": "(?=(?:\\s|\\||\\]|$|[GMS>~-]|h[a-np]|!))",
-          "patterns": [
-            {"include": "#nabc-glyph-modifiers"},
-            {"include": "#nabc-pitch"},
-            {"include": "#nabc-glyph-modifiers"}
-          ]
-        },
-        {
-          "name": "keyword.control.nabc.tr.gabc",
-          "begin": "tr[1-9]?",
-          "beginCaptures": {"0": {"name": "keyword.control.nabc.tr.open.gabc"}},
-          "end": "(?=(?:\\s|\\||\\]|$|[GMS>~-]|h[a-np]|!))",
-          "patterns": [
-            {"include": "#nabc-glyph-modifiers"},
-            {"include": "#nabc-pitch"},
-            {"include": "#nabc-glyph-modifiers"}
-          ]
-        },
-        {
-          "name": "keyword.control.nabc.ci.gabc",
-          "begin": "ci[1-9]?",
-          "beginCaptures": {"0": {"name": "keyword.control.nabc.ci.open.gabc"}},
-          "end": "(?=(?:\\s|\\||\\]|$|[GMS>~-]|h[a-np]|!))",
-          "patterns": [
-            {"include": "#nabc-glyph-modifiers"},
-            {"include": "#nabc-pitch"},
-            {"include": "#nabc-glyph-modifiers"}
-          ]
-        },
-        {
-          "name": "keyword.control.nabc.sc.gabc",
-          "begin": "sc[1-9]?",
-          "beginCaptures": {"0": {"name": "keyword.control.nabc.sc.open.gabc"}},
-          "end": "(?=(?:\\s|\\||\\]|$|[GMS>~-]|h[a-np]|!))",
-          "patterns": [
-            {"include": "#nabc-glyph-modifiers"},
-            {"include": "#nabc-pitch"},
-            {"include": "#nabc-glyph-modifiers"}
-          ]
-        },
-        {
-          "name": "keyword.control.nabc.sf.gabc",
-          "begin": "sf[1-9]?",
-          "beginCaptures": {"0": {"name": "keyword.control.nabc.sf.open.gabc"}},
-          "end": "(?=(?:\\s|\\||\\]|$|[GMS>~-]|h[a-np]|!))",
-          "patterns": [
-            {"include": "#nabc-glyph-modifiers"},
-            {"include": "#nabc-pitch"},
-            {"include": "#nabc-glyph-modifiers"}
-          ]
-        },
-        {
-          "name": "keyword.control.nabc.st.gabc",
-          "begin": "st[1-9]?",
-          "beginCaptures": {"0": {"name": "keyword.control.nabc.st.open.gabc"}},
-          "end": "(?=(?:\\s|\\||\\]|$|[GMS>~-]|h[a-np]|!))",
-          "patterns": [
-            {"include": "#nabc-glyph-modifiers"},
-            {"include": "#nabc-pitch"},
-            {"include": "#nabc-glyph-modifiers"}
-          ]
-        },
-        {
-          "name": "keyword.control.nabc.ds.gabc",
-          "begin": "ds[1-9]?",
-          "beginCaptures": {"0": {"name": "keyword.control.nabc.ds.open.gabc"}},
-          "end": "(?=(?:\\s|\\||\\]|$|[GMS>~-]|h[a-np]|!))",
-          "patterns": [
-            {"include": "#nabc-glyph-modifiers"},
-            {"include": "#nabc-pitch"},
-            {"include": "#nabc-glyph-modifiers"}
-          ]
-        },
-        {
-          "name": "keyword.control.nabc.ts.gabc",
-          "begin": "ts[1-9]?",
-          "beginCaptures": {"0": {"name": "keyword.control.nabc.ts.open.gabc"}},
-          "end": "(?=(?:\\s|\\||\\]|$|[GMS>~-]|h[a-np]|!))",
-          "patterns": [
-            {"include": "#nabc-glyph-modifiers"},
-            {"include": "#nabc-pitch"},
-            {"include": "#nabc-glyph-modifiers"}
-          ]
-        },
-        {
-          "name": "keyword.control.nabc.tg.gabc",
-          "begin": "tg[1-9]?",
-          "beginCaptures": {"0": {"name": "keyword.control.nabc.tg.open.gabc"}},
-          "end": "(?=(?:\\s|\\||\\]|$|[GMS>~-]|h[a-np]|!))",
-          "patterns": [
-            {"include": "#nabc-glyph-modifiers"},
-            {"include": "#nabc-pitch"},
-            {"include": "#nabc-glyph-modifiers"}
-          ]
-        },
-        {
-          "name": "keyword.control.nabc.bv.gabc",
-          "begin": "bv[1-9]?",
-          "beginCaptures": {"0": {"name": "keyword.control.nabc.bv.open.gabc"}},
-          "end": "(?=(?:\\s|\\||\\]|$|[GMS>~-]|h[a-np]|!))",
-          "patterns": [
-            {"include": "#nabc-glyph-modifiers"},
-            {"include": "#nabc-pitch"},
-            {"include": "#nabc-glyph-modifiers"}
-          ]
-        },
-        {
-          "name": "keyword.control.nabc.tv.gabc",
-          "begin": "tv[1-9]?",
-          "beginCaptures": {"0": {"name": "keyword.control.nabc.tv.open.gabc"}},
-          "end": "(?=(?:\\s|\\||\\]|$|[GMS>~-]|h[a-np]|!))",
-          "patterns": [
-            {"include": "#nabc-glyph-modifiers"},
-            {"include": "#nabc-pitch"},
-            {"include": "#nabc-glyph-modifiers"}
-          ]
-        },
-        {
-          "name": "keyword.control.nabc.pr.gabc",
-          "begin": "pr[1-9]?",
-          "beginCaptures": {"0": {"name": "keyword.control.nabc.pr.open.gabc"}},
-          "end": "(?=(?:\\s|\\||\\]|$|[GMS>~-]|h[a-np]|!))",
-          "patterns": [
-            {"include": "#nabc-glyph-modifiers"},
-            {"include": "#nabc-pitch"},
-            {"include": "#nabc-glyph-modifiers"}
-          ]
-        },
-        {
-          "name": "keyword.control.nabc.pi.gabc",
-          "begin": "pi[1-9]?",
-          "beginCaptures": {"0": {"name": "keyword.control.nabc.pi.open.gabc"}},
-          "end": "(?=(?:\\s|\\||\\]|$|[GMS>~-]|h[a-np]|!))",
-          "patterns": [
-            {"include": "#nabc-glyph-modifiers"},
-            {"include": "#nabc-pitch"},
-            {"include": "#nabc-glyph-modifiers"}
-          ]
-        },
-        {
-          "name": "keyword.control.nabc.or.gabc",
-          "begin": "or[1-9]?",
-          "beginCaptures": {"0": {"name": "keyword.control.nabc.or.open.gabc"}},
-          "end": "(?=(?:\\s|\\||\\]|$|[GMS>~-]|h[a-np]|!))",
-          "patterns": [
-            {"include": "#nabc-glyph-modifiers"},
-            {"include": "#nabc-pitch"},
-            {"include": "#nabc-glyph-modifiers"}
-          ]
-        },
-        {
-          "name": "keyword.control.nabc.sa.gabc",
-          "begin": "sa[1-9]?",
-          "beginCaptures": {"0": {"name": "keyword.control.nabc.sa.open.gabc"}},
-          "end": "(?=(?:\\s|\\||\\]|$|[GMS>~-]|h[a-np]|!))",
-          "patterns": [
-            {"include": "#nabc-glyph-modifiers"},
-            {"include": "#nabc-pitch"},
-            {"include": "#nabc-glyph-modifiers"}
-          ]
-        },
-        {
-          "name": "keyword.control.nabc.ql.gabc",
-          "begin": "ql[1-9]?",
-          "beginCaptures": {"0": {"name": "keyword.control.nabc.ql.open.gabc"}},
-          "end": "(?=(?:\\s|\\||\\]|$|[GMS>~-]|h[a-np]|!))",
-          "patterns": [
-            {"include": "#nabc-glyph-modifiers"},
-            {"include": "#nabc-pitch"},
-            {"include": "#nabc-glyph-modifiers"}
-          ]
-        },
-        {
-          "name": "keyword.control.nabc.qi.gabc",
-          "begin": "qi[1-9]?",
-          "beginCaptures": {"0": {"name": "keyword.control.nabc.qi.open.gabc"}},
-          "end": "(?=(?:\\s|\\||\\]|$|[GMS>~-]|h[a-np]|!))",
-          "patterns": [
-            {"include": "#nabc-glyph-modifiers"},
-            {"include": "#nabc-pitch"},
-            {"include": "#nabc-glyph-modifiers"}
-          ]
-        },
-        {
-          "name": "keyword.control.nabc.un.gabc",
-          "begin": "un[1-9]?",
-          "beginCaptures": {"0": {"name": "keyword.control.nabc.un.open.gabc"}},
-          "end": "(?=(?:\\s|\\||\\]|$|[GMS>~-]|h[a-np]|!))",
-          "patterns": [
-            {"include": "#nabc-glyph-modifiers"},
-            {"include": "#nabc-pitch"},
-            {"include": "#nabc-glyph-modifiers"}
-          ]
-        },
-        {
-          "name": "keyword.control.nabc.oc.gabc",
-          "begin": "oc[1-9]?",
-          "beginCaptures": {"0": {"name": "keyword.control.nabc.oc.open.gabc"}},
-          "end": "(?=(?:\\s|\\||\\]|$|[GMS>~-]|h[a-np]|!))",
-          "patterns": [
-            {"include": "#nabc-glyph-modifiers"},
-            {"include": "#nabc-pitch"},
-            {"include": "#nabc-glyph-modifiers"}
-          ]
-        }
-      ]
-    },
-    "nabc-glyph-modifiers": {
-      "patterns": [
-        {
-          "name": "constant.regexp.nabc.modification.mark.gabc",
-          "match": "S[1-9]?"
-        },
-        {
-          "name": "constant.regexp.nabc.modification.group.gabc",
-          "match": "G[1-9]?"
-        },
-        {
-          "name": "constant.regexp.nabc.modification.melodic.gabc",
-          "match": "M[1-9]?"
-        },
-        {
-          "name": "constant.regexp.nabc.modification.episema.gabc",
-          "match": "-[1-9]?"
-        },
-        {
-          "name": "constant.regexp.nabc.liquescence.augmentive.gabc",
-          "match": ">[1-9]?"
-        },
-        {
-          "name": "constant.regexp.nabc.liquescence.diminutive.gabc",
-          "match": "~[1-9]?"
-        },
-        {
-          "name": "constant.regexp.nabc.connector.gabc",
-          "match": "!"
-        }
-      ]
-    },
-    "nabc-pitch": {
-      "patterns": [
-        {
-          "name": "string.regexp.nabc.pitch.gabc",
-          "match": "h([a-np])",
-          "captures": {
-            "1": {
-              "name": "variable.parameter.nabc.pitch.gabc"
-            }
-          }
-        }
-      ]
-    },
-    "nabc-subpunctis-prepunctis": {
-      "patterns": [
-        {
-          "name": "entity.name.class.nabc.prepunctis.gabc",
-          "match": "pp([nqtuvwxyz]?)([1-9])",
-          "captures": {
-            "1": {
-              "name": "variable.parameter.nabc.prepunctis.modifier.gabc"
-            },
-            "2": {
-              "name": "constant.numeric.nabc.prepunctis.factor.gabc"
-            }
-          }
-        },
-        {
-          "name": "entity.name.class.nabc.subpunctis.gabc",
-          "match": "su([nqtuvwxyz]?)([1-9])",
-          "captures": {
-            "1": {
-              "name": "variable.parameter.nabc.subpunctis.modifier.gabc"
-            },
-            "2": {
-              "name": "constant.numeric.nabc.subpunctis.factor.gabc"
-            }
-          }
-        }
-      ]
-    },
-    "nabc-significant-letters": {
-      "patterns": [
-        {
-          "name": "constant.character.escape.nabc.letter.significant.gabc",
-          "match": "ls([a-z]+)([1-9])",
-          "captures": {
-            "1": {
-              "name": "variable.parameter.nabc.letter.significant.name.gabc"
-            },
-            "2": {
-              "name": "constant.numeric.nabc.letter.significant.position.gabc"
-            }
-          }
-        },
-        {
-          "name": "constant.character.escape.nabc.letter.tironian.gabc",
-          "match": "lt([a-z]+)([1-9])",
-          "captures": {
-            "1": {
-              "name": "variable.parameter.nabc.letter.significant.name.gabc"
-            },
-            "2": {
-              "name": "constant.numeric.nabc.letter.significant.position.gabc"
-            }
-          }
-        }
-      ]
-    },
-    "nabc-spacing": {
-      "patterns": [
-        {
-          "name": "variable.parameter.spacing.right.large.gabc",
-          "match": "//"
-        },
-        {
-          "name": "variable.parameter.spacing.right.small.gabc",
-          "match": "/"
-        },
-        {
-          "name": "variable.parameter.spacing.left.large.gabc",
-          "match": "``"
-        },
-        {
-          "name": "variable.parameter.spacing.left.small.gabc",
-          "match": "`"
-        }
-      ]
-    }
-  },
-  "scopeName": "source.gabc"
+	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+	"name": "GABC",
+	"patterns": [
+		{ "include": "#comments" },
+		{ "include": "#headers" },
+		{ "include": "#gabc-syllable-markup" },
+		{ "include": "#gabc-syllable-controls" },
+		{ "include": "#gabc-syllable-other" },
+		{ "include": "#gabc-syllable-translation" },
+		{ "include": "#gabc-notes-region" }
+	],
+	"repository": {
+		"comments": {
+			"patterns": [
+				{
+					"name": "comment.line.percentage.gabc",
+					"begin": "%",
+					"end": "$"
+				}
+			]
+		},
+		"headers": {
+			"patterns": [
+				{
+					"name": "entity.header.gabc",
+					"match": "^([^:]+): *(.*);$",
+					"captures": {
+						"1": { "name": "keyword.control.header.key.gabc" },
+						"2": { "name": "string.header.value.gabc" }
+					}
+				}
+			]
+		},
+		"latex-verbatim": {
+			"patterns": [
+				{
+					"name": "entity.name.function.latex.verbatim.gabc",
+					"match": "\\\\[a-zA-Z@]+"
+				}
+			]
+		},
+		"gabc-syllable-markup": {
+			"patterns": [
+				{
+					"contentName": "markup.bold.syllable.gabc",
+					"begin": "(<)b(>)",
+					"end": "(</)b(>)",
+					"beginCaptures": {
+						"0": { "name": "entity.name.tag.bold.syllable.open.gabc" },
+						"1": { "name": "punctuation.definition.tag.begin.bold.syllable.open.gabc" },
+						"2": { "name": "punctuation.definition.tag.end.bold.syllable.open.gabc" }
+					},
+					"endCaptures": {
+						"0": { "name": "entity.name.tag.bold.syllable.close.gabc" },
+						"1": { "name": "punctuation.definition.tag.begin.bold.syllable.close.gabc" },
+						"2": { "name": "punctuation.definition.tag.end.bold.syllable.close.gabc" }
+					},
+					"patterns": [
+						{ "include": "#gabc-syllable-markup" },
+						{ "include": "#gabc-syllable-controls" },
+						{ "include": "#gabc-syllable-other" },
+						{ "include": "#gabc-syllable-translation" }
+					]
+				},
+				{
+					"begin": "(<)c(>)",
+					"end": "(</)c(>)",
+					"beginCaptures": {
+						"0": { "name": "string.colored.syllable.open.gabc" },
+						"1": { "name": "punctuation.definition.tag.begin.colored.syllable.open.gabc" },
+						"2": { "name": "punctuation.definition.tag.end.colored.syllable.open.gabc" }
+					},
+					"endCaptures": {
+						"0": { "name": "string.colored.syllable.close.gabc" },
+						"1": { "name": "punctuation.definition.tag.begin.colored.syllable.close.gabc" },
+						"2": { "name": "punctuation.definition.tag.end.colored.syllable.close.gabc" }
+					},
+					"patterns": [
+						{ "include": "#gabc-syllable-markup" },
+						{ "include": "#gabc-syllable-controls" },
+						{ "include": "#gabc-syllable-other" },
+						{ "include": "#gabc-syllable-translation" }
+					]
+				},
+				{
+					"contentName": "markup.italic.syllable.gabc",
+					"begin": "(<)i(>)",
+					"end": "(</)i(>)",
+					"beginCaptures": {
+						"0": { "name": "entity.name.tag.italic.syllable.open.gabc" },
+						"1": { "name": "punctuation.definition.tag.begin.italic.syllable.open.gabc" },
+						"2": { "name": "punctuation.definition.tag.end.italic.syllable.open.gabc" }
+					},
+					"endCaptures": {
+						"0": { "name": "entity.name.tag.italic.syllable.close.gabc" },
+						"1": { "name": "punctuation.definition.tag.begin.italic.syllable.close.gabc" },
+						"2": { "name": "punctuation.definition.tag.end.italic.syllable.close.gabc" }
+					},
+					"patterns": [
+						{ "include": "#gabc-syllable-markup" },
+						{ "include": "#gabc-syllable-controls" },
+						{ "include": "#gabc-syllable-other" },
+						{ "include": "#gabc-syllable-translation" }
+					]
+				},
+				{
+					"begin": "(<)sc(>)",
+					"end": "(</)sc(>)",
+					"beginCaptures": {
+						"0": { "name": "entity.name.tag.smallcaps.syllable.open.gabc" },
+						"1": { "name": "punctuation.definition.tag.begin.smallcaps.syllable.open.gabc" },
+						"2": { "name": "punctuation.definition.tag.end.smallcaps.syllable.open.gabc" }
+					},
+					"endCaptures": {
+						"0": { "name": "entity.name.tag.smallcaps.syllable.close.gabc" },
+						"1": { "name": "punctuation.definition.tag.begin.smallcaps.syllable.close.gabc" },
+						"2": { "name": "punctuation.definition.tag.end.smallcaps.syllable.close.gabc" }
+					},
+					"patterns": [
+						{ "include": "#gabc-syllable-markup" },
+						{ "include": "#gabc-syllable-controls" },
+						{ "include": "#gabc-syllable-other" },
+						{ "include": "#gabc-syllable-translation" }
+					]
+				},
+				{
+					"begin": "(<)tt(>)",
+					"end": "(</)tt(>)",
+					"beginCaptures": {
+						"0": { "name": "entity.name.tag.teletype.syllable.open.gabc" },
+						"1": { "name": "punctuation.definition.tag.begin.teletype.syllable.open.gabc" },
+						"2": { "name": "punctuation.definition.tag.end.teletype.syllable.open.gabc" }
+					},
+					"endCaptures": {
+						"0": { "name": "entity.name.tag.teletype.syllable.close.gabc" },
+						"1": { "name": "punctuation.definition.tag.begin.teletype.syllable.close.gabc" },
+						"2": { "name": "punctuation.definition.tag.end.teletype.syllable.close.gabc" }
+					},
+					"patterns": [
+						{ "include": "#gabc-syllable-markup" },
+						{ "include": "#gabc-syllable-controls" },
+						{ "include": "#gabc-syllable-other" },
+						{ "include": "#gabc-syllable-translation" }
+					]
+				},
+				{
+					"contentName": "markup.underline.syllable.gabc",
+					"begin": "(<)ul(>)",
+					"end": "(</)ul(>)",
+					"beginCaptures": {
+						"0": { "name": "entity.name.tag.underlined.syllable.open.gabc" },
+						"1": { "name": "punctuation.definition.tag.begin.underlined.syllable.open.gabc" },
+						"2": { "name": "punctuation.definition.tag.end.underlined.syllable.open.gabc" }
+					},
+					"endCaptures": {
+						"0": { "name": "entity.name.tag.underlined.syllable.close.gabc" },
+						"1": { "name": "punctuation.definition.tag.begin.underlined.syllable.close.gabc" },
+						"2": { "name": "punctuation.definition.tag.end.underlined.syllable.close.gabc" }
+					},
+					"patterns": [
+						{ "include": "#gabc-syllable-markup" },
+						{ "include": "#gabc-syllable-controls" },
+						{ "include": "#gabc-syllable-other" },
+						{ "include": "#gabc-syllable-translation" }
+					]
+				}
+			]
+		},
+		"gabc-syllable-controls": {
+			"patterns": [
+				{
+					"begin": "(<)clear(>)",
+					"end": "(</)clear(>)",
+					"beginCaptures": {
+						"0": { "name": "entity.name.tag.clear.syllable.open.gabc" },
+						"1": { "name": "punctuation.definition.tag.begin.clear.syllable.open.gabc" },
+						"2": { "name": "punctuation.definition.tag.end.clear.syllable.open.gabc" }
+					},
+					"endCaptures": {
+						"0": { "name": "entity.name.tag.clear.syllable.close.gabc" },
+						"1": { "name": "punctuation.definition.tag.begin.clear.syllable.close.gabc" },
+						"2": { "name": "punctuation.definition.tag.end.clear.syllable.close.gabc" }
+					},
+					"patterns": [
+						{ "include": "#gabc-syllable-markup" },
+						{ "include": "#gabc-syllable-controls" },
+						{ "include": "#gabc-syllable-other" },
+						{ "include": "#gabc-syllable-translation" },
+						{ "include": "#gabc-notes-region" }
+					]
+				},
+				{
+					"contentName": "markup.italic.elision.syllable.gabc",
+					"begin": "(<)e(>)",
+					"end": "(</)e(>)",
+					"beginCaptures": {
+						"0": { "name": "entity.name.tag.elision.syllable.open.gabc" },
+						"1": { "name": "punctuation.definition.tag.begin.elision.syllable.open.gabc" },
+						"2": { "name": "punctuation.definition.tag.end.elision.syllable.open.gabc" }
+					},
+					"endCaptures": {
+						"0": { "name": "entity.name.tag.elision.syllable.close.gabc" },
+						"1": { "name": "punctuation.definition.tag.begin.elision.syllable.open.gabc" },
+						"2": { "name": "punctuation.definition.tag.end.elision.syllable.open.gabc" }
+					},
+					"patterns": [
+						{ "include": "#gabc-syllable-markup" },
+						{ "include": "#gabc-syllable-controls" },
+						{ "include": "#gabc-syllable-other" },
+						{ "include": "#gabc-syllable-translation" }
+					]
+				},
+				{
+					"begin": "(<)eu(>)",
+					"end": "(</)eu(>)",
+					"beginCaptures": {
+						"0": { "name": "entity.name.tag.euouae.syllable.open.gabc" },
+						"1": { "name": "punctuation.definition.tag.begin.euouae.syllable.open.gabc" },
+						"2": { "name": "punctuation.definition.tag.end.euouae.syllable.open.gabc" }
+					},
+					"endCaptures": {
+						"0": { "name": "entity.name.tag.euouae.syllable.close.gabc" },
+						"1": { "name": "punctuation.definition.tag.begin.euouae.syllable.close.gabc" },
+						"2": { "name": "punctuation.definition.tag.end.euouae.syllable.close.gabc" }
+					},
+					"patterns": [
+						{ "include": "#gabc-syllable-markup" },
+						{ "include": "#gabc-syllable-controls" },
+						{ "include": "#gabc-syllable-other" },
+						{ "include": "#gabc-syllable-translation" },
+						{ "include": "#gabc-notes-region" }
+					]
+				},
+				{
+					"begin": "(<)nlba(>)",
+					"end": "(</)nlba(>)",
+					"beginCaptures": {
+						"0": { "name": "entity.name.tag.no-line-break.syllable.open.gabc" },
+						"1": { "name": "punctuation.definition.tag.begin.no-line-break.syllable.open.gabc" },
+						"2": { "name": "punctuation.definition.tag.end.no-line-break.syllable.open.gabc" }
+					},
+					"endCaptures": {
+						"0": { "name": "entity.name.tag.no-line-break.syllable.close.gabc" },
+						"1": { "name": "punctuation.definition.tag.begin.no-line-break.syllable.close.gabc" },
+						"2": { "name": "punctuation.definition.tag.end.no-line-break.syllable.close.gabc" }
+					},
+					"patterns": [
+						{ "include": "#gabc-syllable-markup" },
+						{ "include": "#gabc-syllable-controls" },
+						{ "include": "#gabc-syllable-other" },
+						{ "include": "#gabc-syllable-translation" },
+						{ "include": "#gabc-notes-region" }
+					]
+				},
+				{
+					"name": "entity.name.tag.protrusion.syllable.gabc",
+					"match": "(<)pr(:.?[0-9])?(/?>)",
+					"captures": {
+						"1": { "name": "punctuation.definition.tag.begin.protrusion.syllable.gabc" },
+						"3": { "name": "punctuation.definition.tag.end.protrusion.syllable.gabc" }
+					}
+				}
+			]
+		},
+		"gabc-syllable-other": {
+			"patterns": [
+				{
+					"contentName": "string.above-lines-text.syllable.gabc",
+					"begin": "(<)alt(>)",
+					"end": "(</)alt(>)",
+					"beginCaptures": {
+						"0": { "name": "entity.name.tag.above-lines-text.syllable.open.gabc" },
+						"1": { "name": "punctuation.definition.tag.begin.above-lines-text.syllable.open.gabc" },
+						"2": { "name": "punctuation.definition.tag.end.above-lines-text.syllable.open.gabc" }
+					},
+					"endCaptures": {
+						"0": { "name": "entity.name.tag.above-lines-text.syllable.close.gabc" },
+						"1": { "name": "punctuation.definition.tag.begin.above-lines-text.syllable.close.gabc" },
+						"2": { "name": "punctuation.definition.tag.end.above-lines-text.syllable.close.gabc" }
+					}
+				},
+				{
+					"contentName": "string.special.syllable.gabc",
+					"begin": "(<)sp(>)",
+					"end": "(</)sp(>)",
+					"beginCaptures": {
+						"0": { "name": "entity.name.tag.special.syllable.open.gabc" },
+						"1": { "name": "punctuation.definition.tag.begin.special.syllable.open.gabc" },
+						"2": { "name": "punctuation.definition.tag.end.special.syllable.open.gabc" }
+					},
+					"endCaptures": {
+						"0": { "name": "entity.name.tag.special.syllable.close.gabc" },
+						"1": { "name": "punctuation.definition.tag.begin.special.syllable.close.gabc" },
+						"2": { "name": "punctuation.definition.tag.end.special.syllable.close.gabc" }
+					}
+				},
+				{
+					"begin": "(<)v(>)",
+					"end": "(</)v(>)",
+					"beginCaptures": {
+						"0": { "name": "entity.name.tag.verbatim.syllable.open.gabc" },
+						"1": { "name": "punctuation.definition.tag.begin.verbatim.syllable.open.gabc" },
+						"2": { "name": "punctuation.definition.tag.end.verbatim.syllable.open.gabc" }
+					},
+					"endCaptures": {
+						"0": { "name": "entity.name.tag.verbatim.syllable.close.gabc" },
+						"1": { "name": "punctuation.definition.tag.begin.verbatim.syllable.close.gabc" },
+						"2": { "name": "punctuation.definition.tag.end.verbatim.syllable.close.gabc" }
+					},
+					"patterns": [ { "include": "#latex-verbatim" } ]
+				}
+			]
+		},
+		"gabc-syllable-translation": {
+			"patterns": [
+				{
+					"name": "string.translation.syllable.gabc",
+					"begin": "\\[",
+					"end": "\\]",
+					"beginCaptures": { "0": { "name": "string.translation.syllable.open.gabc" } },
+					"endCaptures": { "0": { "name": "string.translation.syllable.close.gabc" } }
+				}
+			]
+		},
+		"gabc-syllable-tag-content": {
+			"patterns": [
+				{ "include": "#gabc-syllable-markup" },
+				{ "include": "#gabc-syllable-controls" },
+				{ "include": "#gabc-syllable-other" },
+				{ "include": "#gabc-syllable-translation" }
+			]
+		},
+		"gabc-notes-region": {
+			"patterns": [
+				{
+					"name": "region.notes.gabc",
+					"begin": "\\(",
+					"end": "\\)",
+					"beginCaptures": { "0": { "name": "region.notes.open.gabc" } },
+					"endCaptures": { "0": { "name": "region.notes.close.gabc" } },
+					"patterns": [
+						{ "include": "#gabc-notes" },
+						{ "include": "#nabc-region" }
+					]
+				}
+			]
+		},
+		"gabc-notes-fusible-region": {
+			"patterns": [
+				{
+					"name": "region.notes.fusible.gabc",
+					"begin": "@\\[",
+					"end": "\\]",
+					"beginCaptures": { "0": { "name": "keyword.control.notes.fusible.open.gabc" } },
+					"endCaptures": { "0": { "name": "keyword.control.notes.fusible.close.gabc" } },
+					"patterns": [ { "include": "#gabc-notes" } ]
+				}
+			]
+		},
+		"gabc-notes": {
+			"patterns": [
+				{ "include": "#gabc-notes-spacing" },
+				{ "include": "#gabc-notes-additional-symbols" },
+				{ "include": "#gabc-notes-separation-bars" },
+				{ "include": "#gabc-notes-clefs" },
+				{ "include": "#gabc-notes-line-breaks" },
+				{ "include": "#gabc-notes-choral-signs" },
+				{ "include": "#gabc-notes-braces" },
+				{ "include": "#gabc-notes-stem-length" },
+				{ "include": "#gabc-notes-custom-ledger-lines" },
+				{ "include": "#gabc-notes-slurs" },
+				{ "include": "#gabc-notes-horizontal-episema-tuning" },
+				{ "include": "#gabc-notes-above-lines-text" },
+				{ "include": "#gabc-notes-macros" },
+				{
+					"name": "variable.parameter.symbol.custos.gabc",
+					"match": "[a-np]\\+"
+				},
+				{
+					"name": "variable.parameter.note.accident.sharp.gabc",
+					"match": "[a-np]#"
+				},
+				{
+					"name": "variable.parameter.note.accident.flat.gabc",
+					"match": "[a-np]x"
+				},
+				{
+					"name": "variable.parameter.note.accident.natural.gabc",
+					"match": "[a-np]y"
+				},
+				{
+					"name": "constant.character.note.pitch.gabc",
+					"match": "[a-np]"
+				},
+				{
+					"name": "constant.character.note.pitch.punctum-inclinatum.gabc",
+					"match": "[A-NP]([012]?)",
+					"captures": { "1": { "name": "constant.numeric.note.pitch.punctum-inclinatum.leaning.gabc" } }
+				},
+				{
+					"name": "variable.parameter.note.shape.oriscus.gabc",
+					"match": "o([01]?)",
+					"captures": { "1": { "name": "constant.numeric.note.shape.oriscus.variant.gabc" } }
+				},
+				{
+					"name": "variable.parameter.note.shape.oriscus.scapus.gabc",
+					"match": "O([01]?)",
+					"captures": { "1": { "name": "constant.numeric.note.shape.oriscus.variant.gabc" } }
+				},
+				{
+					"name": "variable.parameter.note.shape.pes.quadratum.gabc",
+					"match": "q"
+				},
+				{
+					"name": "variable.parameter.note.shape.quilisma.gabc",
+					"match": "w"
+				},
+				{
+					"name": "variable.parameter.note.shape.quilisma.quadratum.gabc",
+					"match": "W"
+				},
+				{
+					"name": "variable.parameter.note.shape.trivirga.gabc",
+					"match": "vvv"
+				},
+				{
+					"name": "variable.parameter.note.shape.bivirga.gabc",
+					"match": "vv"
+				},
+				{
+					"name": "variable.parameter.note.shape.virga.gabc",
+					"match": "v"
+				},
+				{
+					"name": "variable.parameter.note.shape.virga.reversa.gabc",
+					"match": "V"
+				},
+				{
+					"name": "variable.parameter.note.shape.tristropha.gabc",
+					"match": "sss"
+				},
+				{
+					"name": "variable.parameter.note.shape.distropha.gabc",
+					"match": "ss"
+				},
+				{
+					"name": "variable.parameter.note.shape.stropha.gabc",
+					"match": "s"
+				},
+				{
+					"name": "variable.parameter.note.shape.liquescent.deminutus.gabc",
+					"match": "~"
+				},
+				{
+					"name": "variable.parameter.note.shape.liquescent.augmented.gabc",
+					"match": ">"
+				},
+				{
+					"name": "variable.parameter.note.shape.liquescent.diminished.gabc",
+					"match": "<"
+				},
+				{
+					"name": "variable.parameter.note.shape.linea.gabc",
+					"match": "="
+				},
+				{
+					"name": "variable.parameter.note.shape.cavum.surrounded.gabc",
+					"match": "r0"
+				},
+				{
+					"name": "variable.parameter.note.shape.cavum.gabc",
+					"match": "r"
+				},
+				{
+					"name": "variable.parameter.note.shape.quadratum.surrounded.gabc",
+					"match": "R"
+				},
+				{
+					"name": "variable.parameter.note.shape.initio-debilis.gabc",
+					"match": "-"
+				},
+				{
+					"name": "keyword.control.note.fusion.gabc",
+					"match": "@"
+				}
+			]
+		},
+		"gabc-notes-spacing": {
+			"patterns": [
+				{
+					"contentName": "constant.numeric.spacing.factored.gabc",
+					"begin": "/\\[",
+					"end": "\\]",
+					"beginCaptures": { "0": { "name": "variable.parameter.spacing.factored.open.gabc" } },
+					"endCaptures": { "0": { "name": "variable.parameter.spacing.factored.close.gabc" } }
+				},
+				{
+					"name": "variable.parameter.spacing.half.same-neume.gabc",
+					"match": "/0"
+				},
+				{
+					"name": "variable.parameter.spacing.small.same-neume.gabc",
+					"match": "/!"
+				},
+				{
+					"name": "variable.parameter.spacing.medium.gabc",
+					"match": "//"
+				},
+				{
+					"name": "variable.parameter.spacing.small.gabc",
+					"match": "/"
+				},
+				{
+					"name": "variable.parameter.spacing.non-breaking.gabc",
+					"match": "! "
+				},
+				{
+					"name": "variable.parameter.spacing.zero.gabc",
+					"match": "!"
+				}
+			]
+		},
+		"gabc-notes-additional-symbols": {
+			"patterns": [
+				{
+					"name": "variable.parameter.symbol.punctum-mora-vocis.gabc",
+					"match": "\\."
+				},
+				{
+					"name": "variable.parameter.symbol.episema.gabc",
+					"match": "_[0-5]*"
+				},
+				{
+					"name": "variable.parameter.symbol.ictus.gabc",
+					"match": "'[01]?"
+				},
+				{
+					"name": "variable.parameter.symbol.accent.above.gabc",
+					"match": "r1"
+				},
+				{
+					"name": "variable.parameter.symbol.accent.grave.above.gabc",
+					"match": "r2"
+				},
+				{
+					"name": "variable.parameter.symbol.circle.above.gabc",
+					"match": "r3"
+				},
+				{
+					"name": "variable.parameter.symbol.semicircle.lower.above.gabc",
+					"match": "r4"
+				},
+				{
+					"name": "variable.parameter.symbol.semicircle.upper.above.gabc",
+					"match": "r5"
+				},
+				{
+					"name": "variable.parameter.symbol.musica.ficta.flat.gabc",
+					"match": "r6"
+				},
+				{
+					"name": "variable.parameter.symbol.musica.ficta.natural.gabc",
+					"match": "r7"
+				},
+				{
+					"name": "variable.parameter.symbol.musica.ficta.sharp.gabc",
+					"match": "r8"
+				}
+			]
+		},
+		"gabc-notes-separation-bars": {
+			"patterns": [
+				{
+					"name": "punctuation.separator.virgula.gabc",
+					"match": "`0?"
+				},
+				{
+					"name": "punctuation.separator.divisio.minimis.gabc",
+					"match": "\\^0?"
+				},
+				{
+					"name": "punctuation.separator.divisio.minima.gabc",
+					"match": ",[0_]?"
+				},
+				{
+					"name": "punctuation.separator.divisio.minor.gabc",
+					"match": ";[1-6]?"
+				},
+				{
+					"name": "punctuation.separator.divisio.finalis.gabc",
+					"match": "::"
+				},
+				{
+					"name": "punctuation.separator.divisio.maior.gabc",
+					"match": ":\\??"
+				}
+			]
+		},
+		"gabc-notes-clefs": {
+			"patterns": [
+				{
+					"name": "keyword.control.clef.gabc",
+					"match": "[cf]b?([1-5])",
+					"captures": { "1": { "name": "constant.numeric.clef.position.gabc" } }
+				}
+			]
+		},
+		"gabc-notes-line-breaks": {
+			"patterns": [
+				{
+					"name": "entity.name.function.break.justified.forced-custos.gabc",
+					"match": "z\\+"
+				},
+				{
+					"name": "entity.name.function.break.justified.no-custos.gabc",
+					"match": "z\\-"
+				},
+				{
+					"name": "entity.name.function.break.justified.gabc",
+					"match": "z"
+				},
+				{
+					"name": "entity.name.function.break.ragged.forced-custos.gabc",
+					"match": "Z\\+"
+				},
+				{
+					"name": "entity.name.function.break.ragged.no-custos.gabc",
+					"match": "Z\\-"
+				},
+				{
+					"name": "entity.name.function.break.ragged.gabc",
+					"match": "Z"
+				}
+			]
+		},
+		"gabc-notes-choral-signs": {
+			"patterns": [
+				{
+					"contentName": "string.choral.sign.gabc",
+					"begin": "\\[ch:",
+					"end": "\\]",
+					"beginCaptures": { "0": { "name": "entity.name.class.choral.sign.open.gabc" } },
+					"endCaptures": { "0": { "name": "entity.name.class.choral.sign.close.gabc" } }
+				},
+				{
+					"contentName": "string.choral.sign.nabc.gabc",
+					"begin": "\\[cn:",
+					"end": "\\]",
+					"beginCaptures": { "0": { "name": "entity.name.class.choral.sign.nabc.open.gabc" } },
+					"endCaptures": { "0": { "name": "entity.name.class.choral.sign.nabc.close.gabc" } }
+				}
+			]
+		},
+		"gabc-notes-braces": {
+			"patterns": [
+				{
+					"contentName": "string.brace.rounded.over.gabc",
+					"begin": "\\[ob:",
+					"end": "\\]",
+					"beginCaptures": { "0": { "name": "entity.name.class.brace.rounded.over.open.gabc" } },
+					"endCaptures": { "0": { "name": "entity.name.class.brace.rounded.over.close.gabc" } }
+				},
+				{
+					"contentName": "string.brace.rounded.under.gabc",
+					"begin": "\\[ub:",
+					"end": "\\]",
+					"beginCaptures": { "0": { "name": "entity.name.class.brace.rounded.under.open.gabc" } },
+					"endCaptures": { "0": { "name": "entity.name.class.brace.rounded.under.close.gabc" } }
+				},
+				{
+					"contentName": "string.brace.curly.over.gabc",
+					"begin": "\\[ocb:",
+					"end": "\\]",
+					"beginCaptures": { "0": { "name": "entity.name.class.brace.curly.over.open.gabc" } },
+					"endCaptures": { "0": { "name": "entity.name.class.brace.curly.over.close.gabc" } }
+				},
+				{
+					"contentName": "string.brace.curly.accented.over.gabc",
+					"begin": "\\[ocba:",
+					"end": "\\]",
+					"beginCaptures": { "0": { "name": "entity.name.class.brace.curly.accented.over.open.gabc" } },
+					"endCaptures": { "0": { "name": "entity.name.class.brace.curly.accented.over.close.gabc" } }
+				}
+			]
+		},
+		"gabc-notes-stem-length": {
+			"patterns": [
+				{
+					"name": "entity.name.class.stem.long.gabc",
+					"match": "\\[ll:1]"
+				},
+				{
+					"name": "entity.name.class.stem.short.gabc",
+					"match": "\\[ll:0]"
+				}
+			]
+		},
+		"gabc-notes-custom-ledger-lines": {
+			"patterns": [
+				{
+					"contentName": "string.custom-ledger-line.over.gabc",
+					"begin": "\\[oll:",
+					"end": "\\]",
+					"beginCaptures": { "0": { "name": "entity.name.class.custom-ledger-line.over.open.gabc" } },
+					"endCaptures": { "0": { "name": "entity.name.class.custom-ledger-line.over.close.gabc" } }
+				},
+				{
+					"contentName": "string.custom-ledger-line.under.gabc",
+					"begin": "\\[ull:",
+					"end": "\\]",
+					"beginCaptures": { "0": { "name": "entity.name.class.custom-ledger-line.under.open.gabc" } },
+					"endCaptures": { "0": { "name": "entity.name.class.custom-ledger-line.under.close.gabc" } }
+				}
+			]
+		},
+		"gabc-notes-slurs": {
+			"patterns": [
+				{
+					"contentName": "string.slur.over.gabc",
+					"begin": "\\[oslur:",
+					"end": "\\]",
+					"beginCaptures": { "0": { "name": "entity.name.class.slur.over.open.gabc" } },
+					"endCaptures": { "0": { "name": "entity.name.class.slur.over.close.gabc" } }
+				},
+				{
+					"contentName": "string.slur.under.gabc",
+					"begin": "\\[uslur:",
+					"end": "\\]",
+					"beginCaptures": { "0": { "name": "entity.name.class.slur.under.open.gabc" } },
+					"endCaptures": { "0": { "name": "entity.name.class.slur.under.close.gabc" } }
+				}
+			]
+		},
+		"gabc-notes-horizontal-episema-tuning": {
+			"patterns": [
+				{
+					"contentName": "string.episema.over.gabc",
+					"begin": "\\[oh:?",
+					"end": "\\]",
+					"beginCaptures": { "0": { "name": "entity.name.class.episema.over.open.gabc" } },
+					"endCaptures": { "0": { "name": "entity.name.class.episema.over.close.gabc" } }
+				},
+				{
+					"contentName": "string.episema.under.gabc",
+					"begin": "\\[uh:?",
+					"end": "\\]",
+					"beginCaptures": { "0": { "name": "entity.name.class.episema.under.open.gabc" } },
+					"endCaptures": { "0": { "name": "entity.name.class.episema.under.close.gabc" } }
+				}
+			]
+		},
+		"gabc-notes-above-lines-text": {
+			"patterns": [
+				{
+					"contentName": "string.above-lines-text.gabc",
+					"begin": "\\[alt:",
+					"end": "\\]",
+					"beginCaptures": { "0": { "name": "entity.name.class.above-lines-text.open.gabc" } },
+					"endCaptures": { "0": { "name": "entity.name.class.above-lines-text.close.gabc" } }
+				}
+			]
+		},
+		"gabc-notes-verbatim": {
+			"patterns": [
+				{
+					"contentName": "other.verbatim.note.gabc",
+					"begin": "\\[nv:",
+					"end": "\\]",
+					"beginCaptures": { "0": { "name": "entity.name.class.verbatim.note.open.gabc" } },
+					"endCaptures": { "0": { "name": "entity.name.class.verbatim.note.close.gabc" } },
+					"patterns": [ { "include": "#latex-verbatim" } ]
+				},
+				{
+					"contentName": "other.verbatim.glyph.gabc",
+					"begin": "\\[gv:",
+					"end": "\\]",
+					"beginCaptures": { "0": { "name": "entity.name.class.verbatim.glyph.open.gabc" } },
+					"endCaptures": { "0": { "name": "entity.name.class.verbatim.glyph.close.gabc" } },
+					"patterns": [ { "include": "#latex-verbatim" } ]
+				},
+				{
+					"contentName": "other.verbatim.element.gabc",
+					"begin": "\\[ev:",
+					"end": "\\]",
+					"beginCaptures": { "0": { "name": "entity.name.class.verbatim.element.open.gabc" } },
+					"endCaptures": { "0": { "name": "entity.name.class.verbatim.element.close.gabc" } },
+					"patterns": [ { "include": "#latex-verbatim" } ]
+				}
+			]
+		},
+		"gabc-notes-macros": {
+			"patterns": [
+				{
+					"name": "constant.numeric.macro.note.gabc",
+					"begin": "\\[nm",
+					"end": "\\]",
+					"beginCaptures": { "0": { "name": "entity.name.function.macro.note.open.gabc" } },
+					"endCaptures": { "0": { "name": "entity.name.function.macro.note.close.gabc" } }
+				},
+				{
+					"name": "constant.numeric.macro.glyph.gabc",
+					"begin": "\\[gm",
+					"end": "\\]",
+					"beginCaptures": { "0": { "name": "entity.name.function.macro.glyph.open.gabc" } },
+					"endCaptures": { "0": { "name": "entity.name.function.macro.glyph.close.gabc" } }
+				},
+				{
+					"name": "constant.numeric.macro.element.gabc",
+					"begin": "\\[em",
+					"end": "\\]",
+					"beginCaptures": { "0": { "name": "entity.name.function.macro.element.open.gabc" } },
+					"endCaptures": { "0": { "name": "entity.name.function.macro.element.close.gabc" } }
+				}
+			]
+		},
+		"nabc-region": {
+			"name": "region.nabc.gabc",
+			"match": "\\|([a-zA-Z0-9->!~/`]+)\\|?",
+			"captures": {
+				"0": { "name": "other.nabc.toggle.gabc" },
+				"1": {
+					"patterns": [
+						{ "include": "#nabc-neums" },
+						{ "include": "#nabc-subpunctis-prepunctis" },
+						{ "include": "#nabc-significant-letters" },
+						{ "include": "#nabc-spacing" }
+					]
+				}
+			}
+		},
+		"nabc-neums": {
+			"patterns": [
+				{
+					"name": "keyword.control.nabc.vi.gabc",
+					"match": "vi[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
+					"captures": {
+						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
+						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
+						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
+					}
+				},
+				{
+					"name": "keyword.control.nabc.pu.gabc",
+					"match": "pu[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
+					"captures": {
+						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
+						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
+						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
+					}
+				},
+				{
+					"name": "keyword.control.nabc.gr.gabc",
+					"match": "gr[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
+					"captures": {
+						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
+						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
+						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
+					}
+				},
+				{
+					"name": "keyword.control.nabc.virga.gabc",
+					"match": "vi[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
+					"captures": {
+						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
+						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
+						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
+					}
+				},
+				{
+					"name": "keyword.control.nabc.virga.strata.gabc",
+					"match": "vs[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
+					"captures": {
+						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
+						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
+						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
+					}
+				},
+				{
+					"name": "keyword.control.nabc.punctum.gabc",
+					"match": "pu[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
+					"captures": {
+						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
+						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
+						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
+					}
+				},
+				{
+					"name": "keyword.control.nabc.gravis.gabc",
+					"match": "gr[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
+					"captures": {
+						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
+						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
+						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
+					}
+				},
+				{
+					"name": "keyword.control.nabc.tractulus.gabc",
+					"match": "ta[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
+					"captures": {
+						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
+						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
+						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
+					}
+				},
+				{
+					"name": "keyword.control.nabc.clivis.gabc",
+					"match": "cl[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
+					"captures": {
+						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
+						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
+						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
+					}
+				},
+				{
+					"name": "keyword.control.nabc.pes.gabc",
+					"match": "pe[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
+					"captures": {
+						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
+						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
+						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
+					}
+				},
+				{
+					"name": "keyword.control.nabc.pes.quassus.gabc",
+					"match": "pq[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
+					"captures": {
+						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
+						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
+						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
+					}
+				},
+				{
+					"name": "keyword.control.nabc.pes.stratus.gabc",
+					"match": "pt[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
+					"captures": {
+						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
+						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
+						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
+					}
+				},
+				{
+					"name": "keyword.control.nabc.porrectus.gabc",
+					"match": "po[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
+					"captures": {
+						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
+						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
+						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
+					}
+				},
+				{
+					"name": "keyword.control.nabc.porrectus.flexus.gabc",
+					"match": "pf[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
+					"captures": {
+						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
+						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
+						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
+					}
+				},
+				{
+					"name": "keyword.control.nabc.torculus.gabc",
+					"match": "to[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
+					"captures": {
+						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
+						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
+						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
+					}
+				},
+				{
+					"name": "keyword.control.nabc.torculus.resupinus.gabc",
+					"match": "tr[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
+					"captures": {
+						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
+						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
+						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
+					}
+				},
+				{
+					"name": "keyword.control.nabc.climacus.gabc",
+					"match": "ci[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
+					"captures": {
+						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
+						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
+						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
+					}
+				},
+				{
+					"name": "keyword.control.nabc.scandicus.gabc",
+					"match": "sc[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
+					"captures": {
+						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
+						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
+						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
+					}
+				},
+				{
+					"name": "keyword.control.nabc.scandicus.flexus.gabc",
+					"match": "sf[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
+					"captures": {
+						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
+						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
+						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
+					}
+				},
+				{
+					"name": "keyword.control.nabc.stropha.gabc",
+					"match": "st[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
+					"captures": {
+						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
+						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
+						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
+					}
+				},
+				{
+					"name": "keyword.control.nabc.distropha.gabc",
+					"match": "ds[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
+					"captures": {
+						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
+						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
+						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
+					}
+				},
+				{
+					"name": "keyword.control.nabc.tristropha.gabc",
+					"match": "ts[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
+					"captures": {
+						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
+						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
+						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
+					}
+				},
+				{
+					"name": "keyword.control.nabc.trigonus.gabc",
+					"match": "tg[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
+					"captures": {
+						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
+						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
+						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
+					}
+				},
+				{
+					"name": "keyword.control.nabc.bivirga.gabc",
+					"match": "bv[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
+					"captures": {
+						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
+						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
+						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
+					}
+				},
+				{
+					"name": "keyword.control.nabc.trivirga.gabc",
+					"match": "tv[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
+					"captures": {
+						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
+						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
+						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
+					}
+				},
+				{
+					"name": "keyword.control.nabc.pressus.maior.gabc",
+					"match": "pr[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
+					"captures": {
+						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
+						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
+						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
+					}
+				},
+				{
+					"name": "keyword.control.nabc.pressus.minor.gabc",
+					"match": "pi[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
+					"captures": {
+						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
+						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
+						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
+					}
+				},
+				{
+					"name": "keyword.control.nabc.oriscus.gabc",
+					"match": "or[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
+					"captures": {
+						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
+						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
+						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
+					}
+				},
+				{
+					"name": "keyword.control.nabc.salicus.gabc",
+					"match": "sa[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
+					"captures": {
+						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
+						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
+						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
+					}
+				},
+				{
+					"name": "keyword.control.nabc.pes.quilisma.3-loops.gabc",
+					"match": "ql[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
+					"captures": {
+						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
+						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
+						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
+					}
+				},
+				{
+					"name": "keyword.control.nabc.pes.quilisma.2-loops.gabc",
+					"match": "qi[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
+					"captures": {
+						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
+						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
+						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
+					}
+				},
+				{
+					"name": "keyword.control.nabc.uncinus.gabc",
+					"match": "un[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
+					"captures": {
+						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
+						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
+						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
+					}
+				},
+				{
+					"name": "keyword.control.nabc.oriscus.clivis.gabc",
+					"match": "oc[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
+					"captures": {
+						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
+						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
+						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
+					}
+				}
+			]
+		},
+		"nabc-glyph-modifiers": {
+			"patterns": [
+				{
+					"name": "constant.regexp.nabc.modification.mark.gabc",
+					"match": "S[1-9]?"
+				},
+				{
+					"name": "constant.regexp.nabc.modification.group.gabc",
+					"match": "G[1-9]?"
+				},
+				{
+					"name": "constant.regexp.nabc.modification.melodic.gabc",
+					"match": "M[1-9]?"
+				},
+				{
+					"name": "constant.regexp.nabc.modification.letter.gabc",
+					"match": "[nqtuvwxyz]"
+				},
+				{
+					"name": "constant.regexp.nabc.modification.episema.gabc",
+					"match": "-[1-9]?"
+				},
+				{
+					"name": "constant.regexp.nabc.liquescence.augmentive.gabc",
+					"match": ">[1-9]?"
+				},
+				{
+					"name": "constant.regexp.nabc.liquescence.diminutive.gabc",
+					"match": "~[1-9]?"
+				},
+				{
+					"name": "constant.regexp.nabc.connector.gabc",
+					"match": "!"
+				}
+			]
+		},
+		"nabc-pitch": {
+			"patterns": [
+				{
+					"name": "string.regexp.nabc.pitch.gabc",
+					"match": "(h)([a-np])",
+					"captures": {
+						"1": { "name": "entity.name.function.nabc.significant-letter.gabc" },
+						"2": { "name": "variable.parameter.nabc.pitch.gabc" }
+					}
+				}
+			]
+		},
+		"nabc-subpunctis-prepunctis": {
+			"patterns": [
+				{
+					"name": "entity.name.class.nabc.prepunctis.gabc",
+			"match": "pp([nqtuvwxyz]?)([1-9])",
+			"captures": {
+				"1": {
+					"name": "variable.parameter.nabc.prepunctis.modifier.gabc",
+					"patterns": [ { "include": "#nabc-glyph-modifiers" } ]
+				},
+				"2": { "name": "constant.numeric.nabc.prepunctis.factor.gabc constant.numeric.gabc" }
+			}
+				},
+				{
+					"name": "entity.name.class.nabc.subpunctis.gabc",
+			"match": "su([nqtuvwxyz]?)([1-9])",
+			"captures": {
+				"1": {
+					"name": "variable.parameter.nabc.subpunctis.modifier.gabc",
+					"patterns": [ { "include": "#nabc-glyph-modifiers" } ]
+				},
+				"2": { "name": "constant.numeric.nabc.subpunctis.factor.gabc constant.numeric.gabc" }
+			}
+				}
+			]
+		},
+		"nabc-significant-letters": {
+			"patterns": [
+				{
+					"name": "constant.character.escape.nabc.letter.significant.gabc",
+			"match": "(ls)([a-z]+)([1-9])",
+			"captures": {
+				"1": { "name": "entity.name.function.nabc.significant-letter.gabc" },
+				"2": { "name": "variable.parameter.nabc.letter.significant.name.gabc" },
+				"3": { "name": "constant.numeric.nabc.letter.significant.position.gabc" }
+			}
+				},
+				{
+					"name": "constant.character.escape.nabc.letter.tironian.gabc",
+			"match": "(lt)([a-z]+)([1-9])",
+			"captures": {
+				"1": { "name": "entity.name.function.nabc.tironian-letter.gabc" },
+				"2": { "name": "variable.parameter.nabc.letter.significant.name.gabc" },
+				"3": { "name": "constant.numeric.nabc.letter.significant.position.gabc" }
+			}
+				}
+			]
+		},
+		"nabc-spacing": {
+			"patterns": [
+				{
+					"name": "variable.parameter.spacing.right.large.gabc",
+					"match": "//"
+				},
+				{
+					"name": "variable.parameter.spacing.right.small.gabc",
+					"match": "/"
+				},
+				{
+					"name": "variable.parameter.spacing.left.large.gabc",
+					"match": "``"
+				},
+				{
+					"name": "variable.parameter.spacing.left.small.gabc",
+					"match": "`"
+				}
+			]
+		}
+	},
+	"scopeName": "source.gabc"
 }
