@@ -1,6 +1,8 @@
 // main.js
 
 const vscode = require('vscode');
+const fs = require('fs');
+const path = require('path');
 
 // This Map will store references to your active webview panels
 // keyed by the URI of the GABC document they are previewing.
@@ -60,7 +62,7 @@ function activate(context) {
         }
 
         // Update the webview's HTML content with the current GABC file's text and metadata
-        panel.webview.html = getWebviewContent(gabcText, metadata);
+        panel.webview.html = getWebviewContent(context, gabcText, metadata);
     });
 
     // Add the disposable (the command registration) to the extension's subscriptions.
@@ -76,7 +78,7 @@ function activate(context) {
                 const gabcText = event.document.getText();
                 const metadata = parseGabcMetadata(gabcText);
                 // If a preview panel exists for the modified document, update its content
-                panel.webview.html = getWebviewContent(gabcText, metadata);
+                panel.webview.html = getWebviewContent(context, gabcText, metadata);
             }
         }
     });
@@ -202,121 +204,25 @@ function parseGabcMetadata(gabcText) {
 
 /**
  * Helper function to generate the HTML content for the webview.
- * This function now injects the GABC content into the client-side JavaScript.
+ * @param {vscode.ExtensionContext} context The extension context.
  * @param {string} gabcContent The raw text content of the GABC file.
  * @param {{name: string, transcriber: string}} metadata The extracted metadata.
  */
-function getWebviewContent(gabcContent, metadata) {
-    // Escape the GABC content to safely embed it within a JavaScript string literal
-    const escapedGabcContent = escapeHtml(gabcContent);
-
+function getWebviewContent(context, gabcContent, metadata) {
     const nameHtml = metadata.name ? `${metadata.name}` : '';
     const transcriberHtml = metadata.transcriber ? `${metadata.transcriber}` : '';
+    const gabcForUrl = encodeURIComponent(gabcContent);
 
-    return `<!DOCTYPE html>
-<html lang="en">
+    const htmlPath = path.join(context.extensionPath, 'preview', 'index.html');
+    let htmlContent = fs.readFileSync(htmlPath, 'utf8');
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gabc preview</title>
-    <style>
-        body {
-            background-color: var(--vscode-editor-background); /* Use VS Code's background color */
-            color: var(--vscode-editor-foreground); /* Use VS Code's foreground color */
-            font-family: var(--vscode-font-family);
-            padding: 20px;
-            width:100%;
-        }
-        .chant-container {
-            background-color: white; /* Chant itself remains white */
-            max-width: 95%; /* Adjust as needed */
-            overflow-x: hidden; /* Changed from auto to hidden to remove horizontal scroll */
-            border: 1px solid var(--vscode-editorGroup-border); /* Add a subtle border */
-            box-sizing: border-box; /* Include padding and border in the element's total width and height */
-            padding: 10px; /* Add some padding around the chant */
-            color: black; /* Ensure chant content is black on white background */
-        }
-        .metadata-container {
-            margin-bottom: 15px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid var(--vscode-editorGroup-border);
-        }
-        .metadata-item {
-            margin: 5px 0;
-            font-size: 0.9em;
-            color: var(--vscode-editor-foreground);
-        }
-    </style>
-</head>
+    // Replace placeholders in the HTML
+    htmlContent = htmlContent
+        .replace('${nameHtml}', nameHtml)
+        .replace('${transcriberHtml}', transcriberHtml)
+        .replace('${gabcForUrl}', gabcForUrl);
 
-<body>
-    <h1>${nameHtml}</h1>
-    <h3>Transcriber: ${transcriberHtml}</h3>
-    <div id="svg-final" class="gabc final chant-container"></div>
-
-    <!-- Exsurge.js library - Using the modern bbloomf/jgabc implementation via jsDelivr CDN -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/document-register-element/0.5.3/document-register-element.js"></script>
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/bbloomf/jgabc@master/exsurge.min.js"></script>
-    
-
-    <script type="text/javascript">
-        // The GABC source is now dynamically injected from the VS Code extension
-        const gabcSourceString = \`${escapedGabcContent}\`;
-
-        // Simplified function to directly use the GABC string
-        function displayChant(gabcString, chantContainerId) {
-            var ctxt = new exsurge.ChantContext();
-            ctxt.lyricTextFont = "'Crimson Text', serif";
-            ctxt.lyricTextSize *= 1.2;
-            ctxt.dropCapTextFont = ctxt.lyricTextFont;
-            ctxt.annotationTextFont = ctxt.lyricTextFont;
-
-            var chantContainer = document.getElementById(chantContainerId);
-
-            if (!chantContainer) {
-                console.error("Invalid chant container ID provided.");
-                return;
-            }
-
-            var score;
-
-            function renderChant() {
-                // The API usage remains largely the same for core functionality
-                var mappings = exsurge.Gabc.createMappingsFromSource(ctxt, gabcString);
-                score = new exsurge.ChantScore(ctxt, mappings, true);
-                score.annotation = new exsurge.Annotation(ctxt, "%V%");
-
-                score.performLayoutAsync(ctxt, function () {
-                    score.layoutChantLines(ctxt, chantContainer.clientWidth, function () {
-                        chantContainer.innerHTML = score.createSvg(ctxt);
-                    });
-                });
-            }
-
-            // Initial call to render the chant
-            renderChant();
-
-            // Optional: Add resize listener for responsive layout
-            window.addEventListener('resize', function() {
-                if (score) { // Ensure score exists before re-laying out
-                    score.performLayoutAsync(ctxt, function () {
-                        score.layoutChantLines(ctxt, chantContainer.clientWidth, function () {
-                            chantContainer.innerHTML = score.createSvg(ctxt);
-                        });
-                    });
-                }
-            });
-        }
-
-        // Call the display function when the DOM is fully loaded
-        document.addEventListener('DOMContentLoaded', function() {
-            displayChant(gabcSourceString, 'svg-final');
-        });
-    </script>
-</body>
-
-</html>`;
+    return htmlContent;
 }
 
 /**
