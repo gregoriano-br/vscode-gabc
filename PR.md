@@ -5,14 +5,14 @@ Description:
 This PR refactors the TextMate grammar for GABC to reduce duplication and improve maintainability while preserving existing scopes.
 
 Changes:
-- Replace a large set of nearly-identical NABC neum regex patterns with per-prefix rules that reuse a common suffix (glyph modifiers & pitch). This restores per-neuma scopes to allow fine-grained theming.
+- Replace a large set of nearly-identical NABC neume regex patterns with per-prefix rules that reuse a common suffix (glyph modifiers & pitch). This restores per-neume scopes to allow fine-grained theming.
 - Introduce `gabc-syllable-tag-content` as a reusable repository block and replace duplicated `patterns` arrays across syllable markup tags.
 - Add automated tests (`test/grammar.test.js` and `test/grammar.advanced.test.js`) that validate grammar structure and basic token matching.
 - Update CHANGELOG.md with notes about the change.
 
 Why:
 - Reduce maintenance overhead and risk of divergence between nearly identical patterns.
-- Keep scope granularity for consumers who want to target specific neumas.
+- Keep scope granularity for consumers who want to target specific neumes.
 
 How to test:
 1. Run the automated tests:
