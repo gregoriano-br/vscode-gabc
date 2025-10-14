@@ -14,6 +14,107 @@ const activePanels = new Map();
  * @param {vscode.ExtensionContext} context
  */
 function activate(context) {
+    // Status bar item for NABC extension indication
+    let statusBarItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 100);
+    context.subscriptions.push(statusBarItem);
+
+    // Function to update status bar based on GABC content
+    function updateStatusBar() {
+        const editor = vscode.window.activeTextEditor;
+        if (!editor || editor.document.languageId !== 'gabc') {
+            statusBarItem.hide();
+            return;
+        }
+
+        const text = editor.document.getText();
+        const hasNabcExtension = checkForNabcExtension(text);
+        
+        if (hasNabcExtension) {
+            statusBarItem.text = "GABC (with NABC extension)";
+            statusBarItem.show();
+        } else {
+            statusBarItem.hide();
+        }
+    }
+
+    // Helper function to check for NABC extension in header
+    function checkForNabcExtension(text) {
+        // Find header (ends at line containing only '%%')
+        const headerRegex = /^([\s\S]*?\n)\s*%%\s*\n/;
+        const headerMatch = text.match(headerRegex);
+        if (!headerMatch) return false;
+        
+        const header = headerMatch[1];
+        // Check if header contains a line starting with "nabc-lines"
+        return /^nabc-lines:/m.test(header);
+    }
+
+    // Update status bar when active editor changes
+    vscode.window.onDidChangeActiveTextEditor(updateStatusBar, null, context.subscriptions);
+    
+    // Update status bar when document content changes
+    vscode.workspace.onDidChangeTextDocument(event => {
+        if (event.document === vscode.window.activeTextEditor?.document) {
+            updateStatusBar();
+        }
+    }, null, context.subscriptions);
+
+    // Initial status bar update
+    updateStatusBar();
+
+    // Command: Convert ligatures to <sp> tags (except header)
+    let convertLigaturesToTags = vscode.commands.registerCommand('gabc.convertLigaturesToTags', async () => {
+        const editor = vscode.window.activeTextEditor;
+        if (!editor || editor.document.languageId !== 'gabc') {
+            vscode.window.showInformationMessage('Please open a GABC file to use this command.');
+            return;
+        }
+        const doc = editor.document;
+        const fullText = doc.getText();
+        // Find header (ends at line containing only '%%')
+        const headerRegex = /^([\s\S]*?\n)\s*%%\s*\n/;
+        const headerMatch = fullText.match(headerRegex);
+        const headerEnd = headerMatch ? headerMatch[0].length : 0;
+        const before = fullText.slice(0, headerEnd);
+        const after = fullText.slice(headerEnd);
+        // Replace ligatures in body only
+        const replaced = after
+            .replace(/æ/g, '<sp>ae</sp>')
+            .replace(/ǽ/g, "<sp>'ae</sp>")
+            .replace(/œ/g, '<sp>oe</sp>');
+        await editor.edit(editBuilder => {
+            editBuilder.replace(new vscode.Range(doc.positionAt(headerEnd), doc.positionAt(fullText.length)), replaced);
+        });
+        vscode.window.showInformationMessage('Ligatures converted to <sp> tags.');
+    });
+    context.subscriptions.push(convertLigaturesToTags);
+
+    // Command: Convert <sp> tags to ligatures (except header)
+    let convertTagsToLigatures = vscode.commands.registerCommand('gabc.convertTagsToLigatures', async () => {
+        const editor = vscode.window.activeTextEditor;
+        if (!editor || editor.document.languageId !== 'gabc') {
+            vscode.window.showInformationMessage('Please open a GABC file to use this command.');
+            return;
+        }
+        const doc = editor.document;
+        const fullText = doc.getText();
+        // Find header (ends at line containing only '%%')
+        const headerRegex = /^([\s\S]*?\n)\s*%%\s*\n/;
+        const headerMatch = fullText.match(headerRegex);
+        const headerEnd = headerMatch ? headerMatch[0].length : 0;
+        const before = fullText.slice(0, headerEnd);
+        const after = fullText.slice(headerEnd);
+        // Replace tags in body only
+        const replaced = after
+            .replace(/<sp>ae<\/sp>/g, 'æ')
+            .replace(/<sp>'ae<\/sp>/g, 'ǽ')
+            .replace(/<sp>oe<\/sp>/g, 'œ');
+        await editor.edit(editBuilder => {
+            editBuilder.replace(new vscode.Range(doc.positionAt(headerEnd), doc.positionAt(fullText.length)), replaced);
+        });
+        vscode.window.showInformationMessage('<sp> tags converted to ligatures.');
+    });
+    context.subscriptions.push(convertTagsToLigatures);
     console.log('Your "GABC Gregorian Chant Notation" extension is now active!');
 
     // Register the command that will show the GABC preview.
@@ -174,6 +275,126 @@ function activate(context) {
         });
     });
     context.subscriptions.push(fillParens);
+
+    // MARKUP COMMANDS
+    // Command: Add Bold Markup to Syllables
+    // Adds <b></b> tags to each syllable in the selected region
+    let addBoldMarkup = vscode.commands.registerCommand('gabc.addBoldMarkup', async () => {
+        addMarkupToSyllables(editor => editor, '<b>', '</b>');
+    });
+    context.subscriptions.push(addBoldMarkup);
+
+    // Command: Add Italic Markup to Syllables
+    // Adds <i></i> tags to each syllable in the selected region
+    let addItalicMarkup = vscode.commands.registerCommand('gabc.addItalicMarkup', async () => {
+        addMarkupToSyllables(editor => editor, '<i>', '</i>');
+    });
+    context.subscriptions.push(addItalicMarkup);
+
+    // Command: Add Color Markup to Syllables
+    // Adds <c></c> tags to each syllable in the selected region
+    let addColorMarkup = vscode.commands.registerCommand('gabc.addColorMarkup', async () => {
+        addMarkupToSyllables(editor => editor, '<c>', '</c>');
+    });
+    context.subscriptions.push(addColorMarkup);
+
+    // Command: Add Small Caps Markup to Syllables
+    // Adds <sc></sc> tags to each syllable in the selected region
+    let addSmallCapsMarkup = vscode.commands.registerCommand('gabc.addSmallCapsMarkup', async () => {
+        addMarkupToSyllables(editor => editor, '<sc>', '</sc>');
+    });
+    context.subscriptions.push(addSmallCapsMarkup);
+
+    // Command: Add Underline Markup to Syllables
+    // Adds <ul></ul> tags to each syllable in the selected region
+    let addUnderlineMarkup = vscode.commands.registerCommand('gabc.addUnderlineMarkup', async () => {
+        addMarkupToSyllables(editor => editor, '<ul>', '</ul>');
+    });
+    context.subscriptions.push(addUnderlineMarkup);
+
+    // Command: Add Teletype Markup to Syllables
+    // Adds <tt></tt> tags to each syllable in the selected region
+    let addTeletypeMarkup = vscode.commands.registerCommand('gabc.addTeletypeMarkup', async () => {
+        addMarkupToSyllables(editor => editor, '<tt>', '</tt>');
+    });
+    context.subscriptions.push(addTeletypeMarkup);
+
+    // Command: Remove All Markup from Syllables
+    // Removes all markup tags from syllables in the selected region
+    let removeAllMarkup = vscode.commands.registerCommand('gabc.removeAllMarkup', async () => {
+        const editor = vscode.window.activeTextEditor;
+        if (!editor || editor.document.languageId !== 'gabc') {
+            vscode.window.showInformationMessage('Please open a GABC file to use this command.');
+            return;
+        }
+
+        const selection = editor.selection;
+        const text = editor.document.getText(selection);
+        if (!text) {
+            vscode.window.showInformationMessage('Select a region to remove markup from.');
+            return;
+        }
+
+        // Remove all common GABC markup tags
+        const cleanedText = text.replace(/<\/?(?:b|i|c|sc|ul|tt|v|r|alt)>/g, '');
+
+        await editor.edit(editBuilder => {
+            editBuilder.replace(selection, cleanedText);
+        });
+
+        vscode.window.showInformationMessage('Markup removed from selected syllables.');
+    });
+    context.subscriptions.push(removeAllMarkup);
+}
+
+/**
+ * Helper function to add markup tags to syllables in the selected region
+ * @param {Function} getEditor Function that returns the active text editor
+ * @param {string} openTag The opening markup tag (e.g., '<b>')
+ * @param {string} closeTag The closing markup tag (e.g., '</b>')
+ */
+function addMarkupToSyllables(getEditor, openTag, closeTag) {
+    const editor = vscode.window.activeTextEditor;
+    if (!editor || editor.document.languageId !== 'gabc') {
+        vscode.window.showInformationMessage('Please open a GABC file to use this command.');
+        return;
+    }
+
+    const selection = editor.selection;
+    const text = editor.document.getText(selection);
+    if (!text) {
+        vscode.window.showInformationMessage('Select a region to add markup to.');
+        return;
+    }
+
+    // Split text into syllables (separated by spaces, but preserve musical notation in parentheses)
+    // Pattern matches: word characters, hyphens, parentheses with contents, and various GABC symbols
+    const syllablePattern = /[^\s]+(?:\([^)]*\))*[^\s]*/g;
+    
+    const markedUpText = text.replace(syllablePattern, (syllable) => {
+        // Skip if syllable is already wrapped in the same markup
+        const escapedOpenTag = openTag.replace(/[<>]/g, '\\$&');
+        const escapedCloseTag = closeTag.replace(/[<>]/g, '\\$&');
+        const alreadyMarkedPattern = new RegExp(`^${escapedOpenTag}.*${escapedCloseTag}$`);
+        
+        if (alreadyMarkedPattern.test(syllable)) {
+            return syllable; // Already has this markup, don't add again
+        }
+        
+        // Don't add markup to syllables that are just musical notation or punctuation
+        if (/^[\(\),\.:\|;\-\s]+$/.test(syllable)) {
+            return syllable;
+        }
+        
+        return `${openTag}${syllable}${closeTag}`;
+    });
+
+    editor.edit(editBuilder => {
+        editBuilder.replace(selection, markedUpText);
+    });
+
+    const tagName = openTag.replace(/<|>/g, '');
+    vscode.window.showInformationMessage(`Added ${tagName} markup to selected syllables.`);
 }
 
 /**
