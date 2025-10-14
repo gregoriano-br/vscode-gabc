@@ -38,6 +38,51 @@
 			"command": "gabc.fillParens",
 			"key": "ctrl+alt+l",
 			"when": "editorTextFocus && editorLangId == gabc"
+		},
+		{
+			"command": "gabc.addBoldMarkup",
+			"key": "ctrl+alt+b",
+			"when": "editorTextFocus && editorLangId == gabc"
+		},
+		{
+			"command": "gabc.addItalicMarkup",
+			"key": "ctrl+alt+i",
+			"when": "editorTextFocus && editorLangId == gabc"
+		},
+		{
+			"command": "gabc.addColorMarkup",
+			"key": "ctrl+alt+c",
+			"when": "editorTextFocus && editorLangId == gabc"
+		},
+		{
+			"command": "gabc.addSmallCapsMarkup",
+			"key": "ctrl+alt+s",
+			"when": "editorTextFocus && editorLangId == gabc"
+		},
+		{
+			"command": "gabc.addUnderlineMarkup",
+			"key": "ctrl+alt+u",
+			"when": "editorTextFocus && editorLangId == gabc"
+		},
+		{
+			"command": "gabc.addTeletypeMarkup",
+			"key": "ctrl+alt+t",
+			"when": "editorTextFocus && editorLangId == gabc"
+		},
+		{
+			"command": "gabc.removeAllMarkup",
+			"key": "ctrl+alt+r",
+			"when": "editorTextFocus && editorLangId == gabc"
+		},
+		{
+			"command": "gabc.convertLigaturesToTags",
+			"key": "ctrl+alt+shift+l",
+			"when": "editorTextFocus && editorLangId == gabc"
+		},
+		{
+			"command": "gabc.convertTagsToLigatures",
+			"key": "ctrl+alt+shift+t",
+			"when": "editorTextFocus && editorLangId == gabc"
 		}
 	],
 	"contributes": {
@@ -61,6 +106,12 @@
 				"path": "./syntaxes/gabc.tmLanguage.json"
 			}
 		],
+		"snippets": [
+			{
+				"language": "gabc",
+				"path": "./snippets/gabc.json"
+			}
+		],
 		"commands": [
 			{
 				"command": "gabcsviewer.showGabcsPreview",
@@ -78,6 +129,47 @@
 			{
 				"command": "gabc.fillParens",
 				"title": "GABC: Fill Empty Parentheses"
+			},
+			{
+				"command": "gabc.addBoldMarkup",
+				"title": "GABC: Add Bold Markup to Syllables",
+				"icon": "$(bold)"
+			},
+			{
+				"command": "gabc.addItalicMarkup",
+				"title": "GABC: Add Italic Markup to Syllables",
+				"icon": "$(italic)"
+			},
+			{
+				"command": "gabc.addColorMarkup",
+				"title": "GABC: Add Color Markup to Syllables",
+				"icon": "$(symbol-color)"
+			},
+			{
+				"command": "gabc.addSmallCapsMarkup",
+				"title": "GABC: Add Small Caps Markup to Syllables"
+			},
+			{
+				"command": "gabc.addUnderlineMarkup",
+				"title": "GABC: Add Underline Markup to Syllables",
+				"icon": "$(underline)"
+			},
+			{
+				"command": "gabc.addTeletypeMarkup",
+				"title": "GABC: Add Teletype Markup to Syllables"
+			},
+			{
+				"command": "gabc.removeAllMarkup",
+				"title": "GABC: Remove All Markup from Syllables",
+				"icon": "$(clear-all)"
+			},
+			{
+				"command": "gabc.convertLigaturesToTags",
+				"title": "GABC: Convert Ligatures to <sp> Tags"
+			},
+			{
+				"command": "gabc.convertTagsToLigatures",
+				"title": "GABC: Convert <sp> Tags to Ligatures"
 			}
 		],
 		"menus": {
@@ -95,6 +187,11 @@
 	}
 	,
 	"scripts": {
-		"test": "node test/grammar.test.js"
+		"test": "node test/grammar.test.js && node test/markup-commands.test.js && node test/snippets.test.js && node test/ligature-conversion.test.js && node test/nabc-extension.test.js",
+		"test:grammar": "node test/grammar.test.js",
+		"test:markup": "node test/markup-commands.test.js",
+		"test:snippets": "node test/snippets.test.js",
+		"test:ligatures": "node test/ligature-conversion.test.js",
+		"test:nabc": "node test/nabc-extension.test.js"
 	}
 }

@@ -1,0 +1,171 @@
+{
+	"Antiphon Response": {
+		"prefix": "a/.",
+		"body": [
+			"<sp>A/</sp>."
+		],
+		"description": "Insert antiphon response markup"
+	},
+	"Colored Antiphon Response": {
+		"prefix": "ca/.",
+		"body": [
+			"<c><sp>A/</sp>.</c>"
+		],
+		"description": "Insert colored antiphon response markup"
+	},
+	"Responsory Response": {
+		"prefix": "r/.",
+		"body": [
+			"<sp>R/</sp>."
+		],
+		"description": "Insert responsory response markup"
+	},
+	"Colored Responsory Response": {
+		"prefix": "cr/.",
+		"body": [
+			"<c><sp>R/</sp>.</c>"
+		],
+		"description": "Insert colored responsory response markup"
+	},
+	"Verse": {
+		"prefix": "v/.",
+		"body": [
+			"<sp>V/</sp>."
+		],
+		"description": "Insert verse markup"
+	},
+	"Colored Verse": {
+		"prefix": "cv/.",
+		"body": [
+			"<c><sp>V/</sp>.</c>"
+		],
+		"description": "Insert colored verse markup"
+	},
+	"Colored Plus": {
+		"prefix": "c+",
+		"body": [
+			"<c>+</c>"
+		],
+		"description": "Insert colored plus sign"
+	},
+	"Colored Asterisk": {
+		"prefix": "c*",
+		"body": [
+			"<c>*</c>"
+		],
+		"description": "Insert colored asterisk"
+	},
+	"Special Tilde": {
+		"prefix": "\\~",
+		"body": [
+			"<sp>~</sp>"
+		],
+		"description": "Insert special tilde markup"
+	},
+	"Colored Special Tilde": {
+		"prefix": "c\\~",
+		"body": [
+			"<c><sp>~</sp></c>"
+		],
+		"description": "Insert colored special tilde markup"
+	},
+	"Special Dash": {
+		"prefix": "\\-",
+		"body": [
+			"<sp>-</sp>"
+		],
+		"description": "Insert special dash markup"
+	},
+	"Special Backslash": {
+		"prefix": "\\\\",
+		"body": [
+			"<sp>\\</sp>"
+		],
+		"description": "Insert special backslash markup"
+	},
+	"Special Ampersand": {
+		"prefix": "\\&",
+		"body": [
+			"<sp>&</sp>"
+		],
+		"description": "Insert special ampersand markup"
+	},
+	"Special Hash": {
+		"prefix": "\\#",
+		"body": [
+			"<sp>#</sp>"
+		],
+		"description": "Insert special hash markup"
+	},
+	"Special Underscore": {
+		"prefix": "\\_",
+		"body": [
+			"<sp>_</sp>"
+		],
+		"description": "Insert special underscore markup"
+	},
+	"Verbatim Open Paren": {
+		"prefix": "\\(",
+		"body": [
+			"<v>(</v>"
+		],
+		"description": "Insert verbatim opening parenthesis"
+	},
+	"Verbatim Close Paren": {
+		"prefix": "\\)",
+		"body": [
+			"<v>)</v>"
+		],
+		"description": "Insert verbatim closing parenthesis"
+	},
+	"Verbatim Open Bracket": {
+		"prefix": "\\[",
+		"body": [
+			"<v>[</v>"
+		],
+		"description": "Insert verbatim opening bracket"
+	},
+	"Verbatim Close Bracket": {
+		"prefix": "\\]",
+		"body": [
+			"<v>]</v>"
+		],
+		"description": "Insert verbatim closing bracket"
+	},
+	"Colored Verbatim Open Paren": {
+		"prefix": "c\\(",
+		"body": [
+			"<c><v>(</v></c>"
+		],
+		"description": "Insert colored verbatim opening parenthesis"
+	},
+	"Colored Verbatim Close Paren": {
+		"prefix": "c\\)",
+		"body": [
+			"<c><v>)</v></c>"
+		],
+		"description": "Insert colored verbatim closing parenthesis"
+	},
+	"Colored Verbatim Open Bracket": {
+		"prefix": "c\\[",
+		"body": [
+			"<c><v>[</v></c>"
+		],
+		"description": "Insert colored verbatim opening bracket"
+	},
+	"Colored Verbatim Close Bracket": {
+		"prefix": "c\\]",
+		"body": [
+			"<c><v>]</v></c>"
+		],
+		"description": "Insert colored verbatim closing bracket"
+	}
+	,
+	"LaTeX Verbatim": {
+		"prefix": "v\\",
+		"body": [
+			"<v>\\$0</v>"
+		],
+		"description": "Wraps a LaTeX command between <v> and </v> and places the cursor after the backslash" 
+	}
+}
