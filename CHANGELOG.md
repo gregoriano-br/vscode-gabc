@@ -10,7 +10,7 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ### Changed
 
-- Consolidated repetitive NABC neum regexes and restored per-prefix scopes: replaced a large set of nearly-identical patterns with maintainable per-prefix rules that reuse a common suffix (glyph modifiers and pitch). This improves maintainability while preserving per-neuma scopes for theming and tooling.
+- Consolidated repetitive NABC neume regexes and restored per-prefix scopes: replaced a large set of nearly-identical patterns with maintainable per-prefix rules that reuse a common suffix (glyph modifiers and pitch). This improves maintainability while preserving per-neume scopes for theming and tooling.
 
 ### Added
 

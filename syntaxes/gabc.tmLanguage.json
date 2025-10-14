@@ -108,14 +108,14 @@
 					"begin": "(<)sc(>)",
 					"end": "(</)sc(>)",
 					"beginCaptures": {
-						"0": { "name": "entity.name.tag.smallcaps.syllable.open.gabc" },
-						"1": { "name": "punctuation.definition.tag.begin.smallcaps.syllable.open.gabc" },
-						"2": { "name": "punctuation.definition.tag.end.smallcaps.syllable.open.gabc" }
+						"0": { "name": "entity.name.tag.small-caps.syllable.open.gabc" },
+						"1": { "name": "punctuation.definition.tag.begin.small-caps.syllable.open.gabc" },
+						"2": { "name": "punctuation.definition.tag.end.small-caps.syllable.open.gabc" }
 					},
 					"endCaptures": {
-						"0": { "name": "entity.name.tag.smallcaps.syllable.close.gabc" },
-						"1": { "name": "punctuation.definition.tag.begin.smallcaps.syllable.close.gabc" },
-						"2": { "name": "punctuation.definition.tag.end.smallcaps.syllable.close.gabc" }
+						"0": { "name": "entity.name.tag.small-caps.syllable.close.gabc" },
+						"1": { "name": "punctuation.definition.tag.begin.small-caps.syllable.close.gabc" },
+						"2": { "name": "punctuation.definition.tag.end.small-caps.syllable.close.gabc" }
 					},
 					"patterns": [
 						{ "include": "#gabc-syllable-markup" },
@@ -821,7 +821,7 @@
 				"0": { "name": "other.nabc.toggle.gabc" },
 				"1": {
 					"patterns": [
-						{ "include": "#nabc-neums" },
+						{ "include": "#nabc-neumes" },
 						{ "include": "#nabc-subpunctis-prepunctis" },
 						{ "include": "#nabc-significant-letters" },
 						{ "include": "#nabc-spacing" }
@@ -829,303 +829,16 @@
 				}
 			}
 		},
-		"nabc-neums": {
+		"nabc-neumes": {
 			"patterns": [
 				{
-					"name": "keyword.control.nabc.vi.gabc",
-					"match": "vi[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
+					"name": "keyword.control.nabc.neume.gabc",
+					"match": "(vi|vs|pu|gr|ta|cl|pe|pq|pt|po|pf|to|tr|ci|sc|sf|st|ds|ts|tg|bv|tv|pr|pi|or|sa|ql|qi|un|oc)[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
 					"captures": {
-						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
-						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
-						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
-					}
-				},
-				{
-					"name": "keyword.control.nabc.pu.gabc",
-					"match": "pu[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
-					"captures": {
-						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
-						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
-						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
-					}
-				},
-				{
-					"name": "keyword.control.nabc.gr.gabc",
-					"match": "gr[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
-					"captures": {
-						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
-						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
-						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
-					}
-				},
-				{
-					"name": "keyword.control.nabc.virga.gabc",
-					"match": "vi[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
-					"captures": {
-						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
-						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
-						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
-					}
-				},
-				{
-					"name": "keyword.control.nabc.virga.strata.gabc",
-					"match": "vs[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
-					"captures": {
-						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
-						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
-						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
-					}
-				},
-				{
-					"name": "keyword.control.nabc.punctum.gabc",
-					"match": "pu[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
-					"captures": {
-						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
-						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
-						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
-					}
-				},
-				{
-					"name": "keyword.control.nabc.gravis.gabc",
-					"match": "gr[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
-					"captures": {
-						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
-						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
-						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
-					}
-				},
-				{
-					"name": "keyword.control.nabc.tractulus.gabc",
-					"match": "ta[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
-					"captures": {
-						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
-						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
-						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
-					}
-				},
-				{
-					"name": "keyword.control.nabc.clivis.gabc",
-					"match": "cl[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
-					"captures": {
-						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
-						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
-						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
-					}
-				},
-				{
-					"name": "keyword.control.nabc.pes.gabc",
-					"match": "pe[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
-					"captures": {
-						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
-						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
-						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
-					}
-				},
-				{
-					"name": "keyword.control.nabc.pes.quassus.gabc",
-					"match": "pq[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
-					"captures": {
-						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
-						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
-						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
-					}
-				},
-				{
-					"name": "keyword.control.nabc.pes.stratus.gabc",
-					"match": "pt[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
-					"captures": {
-						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
-						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
-						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
-					}
-				},
-				{
-					"name": "keyword.control.nabc.porrectus.gabc",
-					"match": "po[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
-					"captures": {
-						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
-						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
-						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
-					}
-				},
-				{
-					"name": "keyword.control.nabc.porrectus.flexus.gabc",
-					"match": "pf[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
-					"captures": {
-						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
-						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
-						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
-					}
-				},
-				{
-					"name": "keyword.control.nabc.torculus.gabc",
-					"match": "to[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
-					"captures": {
-						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
-						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
-						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
-					}
-				},
-				{
-					"name": "keyword.control.nabc.torculus.resupinus.gabc",
-					"match": "tr[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
-					"captures": {
-						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
-						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
-						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
-					}
-				},
-				{
-					"name": "keyword.control.nabc.climacus.gabc",
-					"match": "ci[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
-					"captures": {
-						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
-						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
-						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
-					}
-				},
-				{
-					"name": "keyword.control.nabc.scandicus.gabc",
-					"match": "sc[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
-					"captures": {
-						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
-						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
-						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
-					}
-				},
-				{
-					"name": "keyword.control.nabc.scandicus.flexus.gabc",
-					"match": "sf[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
-					"captures": {
-						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
-						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
-						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
-					}
-				},
-				{
-					"name": "keyword.control.nabc.stropha.gabc",
-					"match": "st[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
-					"captures": {
-						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
-						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
-						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
-					}
-				},
-				{
-					"name": "keyword.control.nabc.distropha.gabc",
-					"match": "ds[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
-					"captures": {
-						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
-						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
-						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
-					}
-				},
-				{
-					"name": "keyword.control.nabc.tristropha.gabc",
-					"match": "ts[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
-					"captures": {
-						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
-						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
-						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
-					}
-				},
-				{
-					"name": "keyword.control.nabc.trigonus.gabc",
-					"match": "tg[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
-					"captures": {
-						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
-						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
-						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
-					}
-				},
-				{
-					"name": "keyword.control.nabc.bivirga.gabc",
-					"match": "bv[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
-					"captures": {
-						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
-						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
-						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
-					}
-				},
-				{
-					"name": "keyword.control.nabc.trivirga.gabc",
-					"match": "tv[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
-					"captures": {
-						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
-						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
-						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
-					}
-				},
-				{
-					"name": "keyword.control.nabc.pressus.maior.gabc",
-					"match": "pr[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
-					"captures": {
-						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
-						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
-						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
-					}
-				},
-				{
-					"name": "keyword.control.nabc.pressus.minor.gabc",
-					"match": "pi[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
-					"captures": {
-						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
-						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
-						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
-					}
-				},
-				{
-					"name": "keyword.control.nabc.oriscus.gabc",
-					"match": "or[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
-					"captures": {
-						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
-						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
-						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
-					}
-				},
-				{
-					"name": "keyword.control.nabc.salicus.gabc",
-					"match": "sa[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
-					"captures": {
-						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
-						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
-						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
-					}
-				},
-				{
-					"name": "keyword.control.nabc.pes.quilisma.3-loops.gabc",
-					"match": "ql[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
-					"captures": {
-						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
-						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
-						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
-					}
-				},
-				{
-					"name": "keyword.control.nabc.pes.quilisma.2-loops.gabc",
-					"match": "qi[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
-					"captures": {
-						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
-						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
-						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
-					}
-				},
-				{
-					"name": "keyword.control.nabc.uncinus.gabc",
-					"match": "un[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
-					"captures": {
-						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
-						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
-						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
-					}
-				},
-				{
-					"name": "keyword.control.nabc.oriscus.clivis.gabc",
-					"match": "oc[1-9]?([GMS>~-][1-9]?)?(h[a-np])?(!)?",
-					"captures": {
-						"1": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
-						"2": { "patterns": [ { "include": "#nabc-pitch" } ] },
-						"3": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
+						"1": { "name": "entity.name.function.nabc.neume-prefix.gabc" },
+						"2": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] },
+						"3": { "patterns": [ { "include": "#nabc-pitch" } ] },
+						"4": { "patterns": [ { "include": "#nabc-glyph-modifiers" } ] }
 					}
 				}
 			]
@@ -1208,7 +921,7 @@
 			"patterns": [
 				{
 					"name": "constant.character.escape.nabc.letter.significant.gabc",
-			"match": "(ls)([a-z]+)([1-9])",
+			"match": "(ls)(a|al|am|b|c|cm|co|cw|d|e|eq\\-|eq|equ|ew|f|fid|fr|g|h|hn|hp|i|im|iv|k|l|lb|lc|len|lm|lp|lt|m|md|moll|n|nl|nt|p|par|pfec|pm|pulcre|s|sb|sc|simil|simp|simpl|simul|sm|sp|st|sta|t|tb|th|tm|tw|v|vol|x)([1-9])",
 			"captures": {
 				"1": { "name": "entity.name.function.nabc.significant-letter.gabc" },
 				"2": { "name": "variable.parameter.nabc.letter.significant.name.gabc" },
@@ -1217,7 +930,7 @@
 				},
 				{
 					"name": "constant.character.escape.nabc.letter.tironian.gabc",
-			"match": "(lt)([a-z]+)([1-9])",
+			"match": "(lt)(do|dr|dx|i|ps|qm|sb|se|sj|sl|sn|sp|sr|st|us)([1-9])",
 			"captures": {
 				"1": { "name": "entity.name.function.nabc.tironian-letter.gabc" },
 				"2": { "name": "variable.parameter.nabc.letter.significant.name.gabc" },
