@@ -3,6 +3,7 @@
 const vscode = require('vscode');
 const fs = require('fs');
 const path = require('path');
+const { activateLSPClient } = require('./lsp-client');
 
 // This Map will store references to your active webview panels
 // keyed by the URI of the GABC document they are previewing.
@@ -14,6 +15,14 @@ const activePanels = new Map();
  * @param {vscode.ExtensionContext} context
  */
 function activate(context) {
+    // Activate LSP client for advanced language features
+    try {
+        activateLSPClient(context);
+        console.log('Gregorio LSP integration activated');
+    } catch (error) {
+        console.warn('Failed to activate Gregorio LSP:', error);
+        // Continue with basic extension functionality
+    }
     // Status bar item for NABC extension indication
     let statusBarItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 100);
     context.subscriptions.push(statusBarItem);
@@ -61,6 +70,18 @@ function activate(context) {
 
     // Initial status bar update
     updateStatusBar();
+
+    // Command: Restart LSP Server
+    let restartLspServer = vscode.commands.registerCommand('gabc.restartLspServer', async () => {
+        const { restartClient } = require('./lsp-client');
+        try {
+            await restartClient();
+            vscode.window.showInformationMessage('Gregorio Language Server restarted successfully.');
+        } catch (error) {
+            vscode.window.showErrorMessage(`Failed to restart Language Server: ${error.message}`);
+        }
+    });
+    context.subscriptions.push(restartLspServer);
 
     // Command: Convert ligatures to <sp> tags (except header)
     let convertLigaturesToTags = vscode.commands.registerCommand('gabc.convertLigaturesToTags', async () => {
@@ -473,7 +494,16 @@ function escapeHtml(unsafe) {
  * This function is called when your extension is deactivated.
  * Use it for any cleanup if necessary.
  */
-function deactivate() {
+async function deactivate() {
+    // Deactivate LSP client
+    const { deactivateLSPClient } = require('./lsp-client');
+    try {
+        await deactivateLSPClient();
+        console.log('Gregorio LSP client deactivated');
+    } catch (error) {
+        console.warn('Error deactivating LSP client:', error);
+    }
+    
     // In this specific example, our panels are disposed via onDidDispose,
     // so explicit cleanup here for them is not strictly necessary.
     // However, if you had other long-running resources, you'd clean them up here.

@@ -4,6 +4,32 @@ All notable changes to the "vscode-gabc" extension will be documented in this fi
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## [1.2.0] - 2025-10-17
+
+### Added
+
+- **Language Server Protocol (LSP) Integration**: Integrated with `gregorio-lsp` for advanced language features
+  - Real-time semantic validation of GABC/NABC files
+  - Header validation with error checking
+  - NABC-lines alternation validation
+  - Quilisma validation with glyph break suggestions
+  - Intelligent diagnostics (errors, warnings, information)
+  - Status bar indicator for LSP status
+- **New Command**: "GABC: Restart Language Server" for troubleshooting
+- **Configuration Options**: Five new settings under "Gregorio LSP"
+  - `maxNumberOfProblems`: Control diagnostic limit
+  - `enableSemanticValidation`: Toggle validation
+  - `enableNabcLinesValidation`: Toggle NABC alternation checks
+  - `strictAlternationChecking`: Error vs warning mode
+  - `enableQuilismaValidation`: Toggle quilisma checks
+- **Documentation**: Added `LSP_INTEGRATION.md` with complete setup guide
+
+### Changed
+
+- Updated extension activation to include LSP client initialization
+- Enhanced deactivation to properly cleanup LSP resources
+- Added `vscode-languageclient` dependency (v9.0.1)
+
 ## [Unreleased]
 
 - Initial release

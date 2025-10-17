@@ -3,7 +3,7 @@
 	"publisher": "gregoriano-br",
 	"displayName": "GABC Gregorian Chant Notation",
 	"description": "Adds support for GABC Gregorian Chant Notation syntax highlighting and rendering (including NABC extended notation for adiastematic neumes)",
-	"version": "1.1.0",
+	"version": "1.2.0",
 	"icon": "images/icon.png",
 	"author": {
 		"name": "Laércio de Sousa",
@@ -119,6 +119,11 @@
 				"icon": "$(open-preview)"
 			},
 			{
+				"command": "gabc.restartLspServer",
+				"title": "GABC: Restart Language Server",
+				"icon": "$(debug-restart)"
+			},
+			{
 				"command": "gabc.transposeRegionUp",
 				"title": "GABC: Transpose Region Up"
 			},
@@ -180,12 +185,41 @@
 					"group": "navigation"
 				}
 			]
+		},
+		"configuration": {
+			"title": "Gregorio LSP",
+			"properties": {
+				"gregorioLsp.maxNumberOfProblems": {
+					"type": "number",
+					"default": 1000,
+					"description": "Maximum number of problems to be reported by the language server"
+				},
+				"gregorioLsp.enableSemanticValidation": {
+					"type": "boolean",
+					"default": true,
+					"description": "Enable complete semantic validation of GABC files"
+				},
+				"gregorioLsp.enableNabcLinesValidation": {
+					"type": "boolean",
+					"default": true,
+					"description": "Enable NABC-lines alternation validation"
+				},
+				"gregorioLsp.strictAlternationChecking": {
+					"type": "boolean",
+					"default": true,
+					"description": "Treat NABC-lines alternation errors as errors (true) or warnings (false)"
+				},
+				"gregorioLsp.enableQuilismaValidation": {
+					"type": "boolean",
+					"default": true,
+					"description": "Enable quilisma usage validation (glyph break suggestions and ascending motion checks)"
+				}
+			}
 		}
 	},
 	"__metadata": {
 		"size": 49988
-	}
-	,
+	},
 	"scripts": {
 		"test": "node test/grammar.test.js && node test/markup-commands.test.js && node test/snippets.test.js && node test/ligature-conversion.test.js && node test/nabc-extension.test.js",
 		"test:grammar": "node test/grammar.test.js",
@@ -193,5 +227,8 @@
 		"test:snippets": "node test/snippets.test.js",
 		"test:ligatures": "node test/ligature-conversion.test.js",
 		"test:nabc": "node test/nabc-extension.test.js"
+	},
+	"dependencies": {
+		"vscode-languageclient": "^9.0.1"
 	}
 }
