@@ -323,17 +323,90 @@
 		"nabc-neume-pattern": {
 			"patterns": [
 				{
-					"name": "meta.nabc.neume.gabc",
-					"match": "\\b(vi|pu|ta|gr|cl|pe|po|to|ci|sc|pf|sf|tr|st|ds|ts|tg|bv|tv|pq|pr|pi|vs|or|sa|ql|qi|pt|ni|oc|un)(hh|lss?[0-9]?|[SGM\\->~][1-9]?|lse[0-9]?|lsi[0-9]?|lsc[0-9]?|lsl[0-9]?|lsm[0-9]?|im[0-9]?|su[0-9]?|sut[0-9]?|ppt[0-9]?|pp[0-9]?|lst[0-9]?|pohh|pqhh|qlhh|clhh|tohh|pihhppt[0-9]?|toS[0-9]?|peS[0-9]?|ciS[0-9]?|pe-[0-9]?|cl-|vi-|ta|orhg|to|to>|to-)*",
+					"name": "meta.nabc.neume-with-elements.gabc",
+					"match": "\\b(vi|pu|ta|gr|cl|pe|po|to|ci|sc|pf|sf|tr|st|ds|ts|tg|bv|tv|pq|pr|pi|vs|or|sa|ql|qi|pt|ni|oc|un)([SGM\\->~])?((?:(?:ls|lt|pp|su)[a-z]{0,10}[0-9]|hh|lss|lse|lsi|lsc|lsl|lsm|im|sut?|ppt|pohh|pqhh|qlhh|clhh|tohh|pihhppt|toS|peS|ciS|orhg|pe-|cl-|vi-|to>?|to-)[0-9]?)*",
 					"captures": {
 						"1": {
-							"name": "keyword.other.neume.gabc"
+							"name": "keyword.other.neume.nabc.gabc"
 						},
 						"2": {
-							"name": "entity.name.tag.modifier.nabc.gabc"
+							"name": "entity.name.tag.modifier.glyph.nabc.gabc"
+						},
+						"3": {
+							"patterns": [
+								{
+									"include": "#nabc-elements"
+								}
+							]
 						}
 					},
-					"comment": "NABC neume with modifiers"
+					"comment": "NABC neume with glyph modifiers and following elements"
+				}
+			]
+		},
+		"nabc-elements": {
+			"patterns": [
+				{
+					"name": "meta.nabc.significant-letter.gabc",
+					"match": "(ls|lt|pp|su)([a-z]{0,10})([0-9])",
+					"captures": {
+						"1": {
+							"name": "entity.name.function.significant-letter.nabc.gabc"
+						},
+						"2": {
+							"name": "variable.parameter.significant-letter.specifier.nabc.gabc"
+						},
+						"3": {
+							"name": "constant.numeric.significant-letter.position.nabc.gabc"
+						}
+					},
+					"comment": "Significant letter with specifier and position"
+				},
+				{
+					"name": "entity.name.tag.subprepunctis.nabc.gabc",
+					"match": "\\[[1-4]\\]",
+					"comment": "Subpunctis/prepunctis descriptors"
+				},
+				{
+					"name": "entity.name.tag.tironian.nabc.gabc",
+					"match": "\\{[a-np]\\}",
+					"comment": "Tironian letters"
+				},
+				{
+					"name": "meta.pitch-descriptor.nabc.gabc",
+					"match": "h([a-np])",
+					"captures": {
+						"0": {
+							"name": "entity.name.tag.pitch-descriptor.gabc"
+						},
+						"1": {
+							"name": "constant.numeric.pitch.nabc.gabc"
+						}
+					},
+					"comment": "NABC pitch descriptor: h + pitch letter"
+				},
+				{
+					"name": "punctuation.separator.complex-glyph.nabc.gabc",
+					"match": "!",
+					"comment": "Complex glyph delimiter"
+				},
+				{
+					"name": "constant.character.spacing.nabc.gabc",
+					"match": "//+|/|``|`",
+					"comment": "NABC horizontal spacing adjustments"
+				},
+				{
+					"name": "meta.nabc.modifier.gabc",
+					"match": "(hh|lss|lse|lsi|lsc|lsl|lsm|im|sut?|ppt|pohh|pqhh|qlhh|clhh|tohh|pihhppt|toS|peS|ciS|orhg|pe-|cl-|vi-|to>?|to-)([0-9])?",
+					"captures": {
+						"1": {
+							"name": "entity.name.tag.modifier.complex.nabc.gabc"
+						},
+						"2": {
+							"name": "constant.numeric.modifier.value.nabc.gabc"
+						}
+					},
+					"comment": "NABC modifiers with optional numeric value"
 				}
 			]
 		},
