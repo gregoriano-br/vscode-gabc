@@ -272,13 +272,7 @@
 					},
 					"patterns": [
 						{
-							"include": "#gabc-snippet"
-						},
-						{
-							"include": "#nabc-snippet"
-						},
-						{
-							"include": "#snippet-separator"
+							"include": "#alternating-snippets"
 						},
 						{
 							"include": "#bars"
@@ -288,12 +282,68 @@
 				}
 			]
 		},
-		"snippet-separator": {
+		"alternating-snippets": {
 			"patterns": [
 				{
 					"name": "punctuation.separator.pipe.gabc",
-					"match": "\\|",
-					"comment": "Separator between GABC and NABC snippets"
+					"match": "\\|"
+				},
+				{
+					"name": "meta.snippet.nabc-prefixed.gabc",
+					"match": "(`+)([^|()]+)",
+					"captures": {
+						"1": {
+							"name": "punctuation.definition.nabc.prefix.gabc"
+						},
+						"2": {
+							"patterns": [
+								{
+									"include": "#nabc-content"
+								}
+							]
+						}
+					},
+					"comment": "NABC snippet with backtick prefix"
+				},
+				{
+					"include": "#snippet-content"
+				}
+			]
+		},
+		"snippet-content": {
+			"patterns": [
+				{
+					"include": "#nabc-neume-pattern"
+				},
+				{
+					"include": "#gabc-snippet"
+				}
+			]
+		},
+		"nabc-neume-pattern": {
+			"patterns": [
+				{
+					"name": "meta.nabc.neume.gabc",
+					"match": "\\b(vi|pu|ta|gr|cl|pe|po|to|ci|sc|pf|sf|tr|st|ds|ts|tg|bv|tv|pq|pr|pi|vs|or|sa|ql|qi|pt|ni|oc|un)(hh|lss?[0-9]?|[SGM\\->~][1-9]?|lse[0-9]?|lsi[0-9]?|lsc[0-9]?|lsl[0-9]?|lsm[0-9]?|im[0-9]?|su[0-9]?|sut[0-9]?|ppt[0-9]?|pp[0-9]?|lst[0-9]?|pohh|pqhh|qlhh|clhh|tohh|pihhppt[0-9]?|toS[0-9]?|peS[0-9]?|ciS[0-9]?|pe-[0-9]?|cl-|vi-|ta|orhg|to|to>|to-)*",
+					"captures": {
+						"1": {
+							"name": "keyword.other.neume.gabc"
+						},
+						"2": {
+							"name": "entity.name.tag.modifier.nabc.gabc"
+						}
+					},
+					"comment": "NABC neume with modifiers"
+				}
+			]
+		},
+		"nabc-content": {
+			"patterns": [
+				{
+					"include": "#nabc-neume-pattern"
+				},
+				{
+					"include": "#nabc-snippet"
 				}
 			]
 		},
