@@ -358,6 +358,32 @@
 					"comment": "NABC pitch descriptor with specifier: h + letter + lookahead for more content"
 				},
 				{
+					"name": "meta.nabc.subpunctis.gabc",
+					"match": "(su)([0-9])",
+					"captures": {
+						"1": {
+							"name": "entity.name.tag.subpunctis-descriptor.nabc.gabc"
+						},
+						"2": {
+							"name": "constant.numeric.subpunctis-quantifier.nabc.gabc"
+						}
+					},
+					"comment": "Subpunctis descriptor: su + quantifier number"
+				},
+				{
+					"name": "meta.nabc.prepunctis.gabc",
+					"match": "(pp)([0-9])",
+					"captures": {
+						"1": {
+							"name": "entity.name.tag.prepunctis-descriptor.nabc.gabc"
+						},
+						"2": {
+							"name": "constant.numeric.prepunctis-quantifier.nabc.gabc"
+						}
+					},
+					"comment": "Prepunctis descriptor: pp + quantifier number"
+				},
+				{
 					"name": "meta.nabc.significant-letter.gabc",
 					"match": "(ls|lt|pp|su)([a-z]{1,10})([0-9])",
 					"captures": {
