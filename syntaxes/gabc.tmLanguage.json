@@ -359,29 +359,35 @@
 				},
 				{
 					"name": "meta.nabc.subpunctis.gabc",
-					"match": "(su)([0-9])",
+					"match": "(su)([tuvwxynqz])?([0-9])",
 					"captures": {
 						"1": {
 							"name": "entity.name.tag.subpunctis-descriptor.nabc.gabc"
 						},
 						"2": {
+							"name": "variable.parameter.subpunctis-modifier.nabc.gabc"
+						},
+						"3": {
 							"name": "constant.numeric.subpunctis-quantifier.nabc.gabc"
 						}
 					},
-					"comment": "Subpunctis descriptor: su + quantifier number"
+					"comment": "Subpunctis descriptor: su + optional modifier (St. Gall: tuvwxy, Laon: nqzx) + quantifier number"
 				},
 				{
 					"name": "meta.nabc.prepunctis.gabc",
-					"match": "(pp)([0-9])",
+					"match": "(pp)([tuvwxynqz])?([0-9])",
 					"captures": {
 						"1": {
 							"name": "entity.name.tag.prepunctis-descriptor.nabc.gabc"
 						},
 						"2": {
+							"name": "variable.parameter.prepunctis-modifier.nabc.gabc"
+						},
+						"3": {
 							"name": "constant.numeric.prepunctis-quantifier.nabc.gabc"
 						}
 					},
-					"comment": "Prepunctis descriptor: pp + quantifier number"
+					"comment": "Prepunctis descriptor: pp + optional modifier (St. Gall: tuvwxy, Laon: nqzx) + quantifier number"
 				},
 				{
 					"name": "meta.nabc.significant-letter.gabc",
