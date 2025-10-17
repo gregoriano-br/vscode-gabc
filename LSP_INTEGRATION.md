@@ -24,30 +24,70 @@ The VS Code GABC extension now includes optional integration with `gregorio-lsp`
 
 ### Installation
 
-#### Option 1: Development Setup (Recommended for Contributors)
+The extension comes with a **bundled LSP server** included as a Git submodule. No additional installation is required!
 
-Clone both repositories side-by-side:
+#### Option 1: Use Bundled Server (Default - Recommended)
+
+The bundled server is automatically compiled when you install the extension:
 
 ```bash
-# Clone repositories
-git clone https://github.com/AISCGre-BR/vscode-gregorio.git
+# Clone with submodules
+git clone --recurse-submodules https://github.com/AISCGre-BR/vscode-gregorio.git
+cd vscode-gregorio
+
+# Install dependencies (automatically compiles bundled server)
+npm install
+```
+
+If you already cloned without submodules:
+
+```bash
+# Initialize submodule
+git submodule init
+git submodule update
+
+# Install and compile
+npm install
+```
+
+**Configuration (default):**
+```json
+{
+  "gregorioLsp.serverPath": "bundled"
+}
+```
+
+#### Option 2: Use External Server (Development)
+
+For development or testing custom server versions:
+
+```bash
+# Clone server separately
 git clone https://github.com/AISCGre-BR/gregorio-lsp.git
 
-# Build gregorio-lsp
+# Build the server
 cd gregorio-lsp
 npm install
 npm run compile
-
-# The VS Code extension will automatically find the LSP server
 ```
 
-#### Option 2: NPM Package (Coming Soon)
-
-```bash
-npm install -g gregorio-lsp
+**Configuration:**
+```json
+{
+  "gregorioLsp.serverPath": "external",
+  "gregorioLsp.externalServerPath": "/absolute/path/to/gregorio-lsp/out/server.js"
+}
 ```
 
-The extension will automatically detect the globally installed LSP server.
+#### Option 3: Disable LSP
+
+To use the extension without LSP features:
+
+```json
+{
+  "gregorioLsp.enabled": false
+}
+```
 
 ## Configuration
 
@@ -56,6 +96,24 @@ Access settings via: **File > Preferences > Settings** (or **Code > Settings** o
 Search for "Gregorio LSP" to see all available options:
 
 ### Available Settings
+
+#### `gregorioLsp.enabled`
+- **Type**: `boolean`
+- **Default**: `true`
+- **Description**: Enable or disable the Gregorio Language Server
+
+#### `gregorioLsp.serverPath`
+- **Type**: `string`
+- **Default**: `"bundled"`
+- **Options**: `"bundled"`, `"external"`
+- **Description**: Select which LSP server to use
+  - `bundled`: Use the bundled LSP server (default, recommended)
+  - `external`: Use an external LSP server (specify path in externalServerPath)
+
+#### `gregorioLsp.externalServerPath`
+- **Type**: `string`
+- **Default**: `""`
+- **Description**: Path to external Gregorio LSP server (e.g., `/path/to/gregorio-lsp/out/server.js`). Only used when serverPath is `"external"`.
 
 #### `gregorioLsp.maxNumberOfProblems`
 - **Type**: `number`
@@ -82,16 +140,44 @@ Search for "Gregorio LSP" to see all available options:
 - **Default**: `true`
 - **Description**: Enable quilisma usage validation (glyph break suggestions and ascending motion checks)
 
-### Example Configuration
+#### `gregorioLsp.trace.server`
+- **Type**: `string`
+- **Default**: `"off"`
+- **Options**: `"off"`, `"messages"`, `"verbose"`
+- **Description**: Traces the communication between VS Code and the language server (for debugging)
 
-Add to your `settings.json`:
+### Example Configurations
+
+#### Default Configuration (Bundled Server)
 
 ```json
 {
+  "gregorioLsp.enabled": true,
+  "gregorioLsp.serverPath": "bundled",
   "gregorioLsp.enableSemanticValidation": true,
   "gregorioLsp.enableQuilismaValidation": true,
-  "gregorioLsp.strictAlternationChecking": false,
-  "gregorioLsp.maxNumberOfProblems": 500
+  "gregorioLsp.strictAlternationChecking": true,
+  "gregorioLsp.maxNumberOfProblems": 1000
+}
+```
+
+#### Development Configuration (External Server)
+
+```json
+{
+  "gregorioLsp.enabled": true,
+  "gregorioLsp.serverPath": "external",
+  "gregorioLsp.externalServerPath": "/home/user/projects/gregorio-lsp/out/server.js",
+  "gregorioLsp.trace.server": "verbose",
+  "gregorioLsp.enableSemanticValidation": true
+}
+```
+
+#### Minimal Configuration (LSP Disabled)
+
+```json
+{
+  "gregorioLsp.enabled": false
 }
 ```
 

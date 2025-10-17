@@ -12,15 +12,26 @@ let client;
  * @param {vscode.ExtensionContext} context 
  */
 function activateLSPClient(context) {
+    // Check if LSP is enabled
+    const config = vscode.workspace.getConfiguration('gregorioLsp');
+    const isEnabled = config.get('enabled', true);
+    
+    if (!isEnabled) {
+        console.log('Gregorio LSP is disabled in settings');
+        return;
+    }
+    
     // Path to the gregorio-lsp server
     const serverModule = findServerModule();
     
     if (!serverModule) {
         vscode.window.showWarningMessage(
-            'Gregorio LSP server not found. Install gregorio-lsp for advanced features.'
+            'Gregorio LSP server not found. Check gregorioLsp.serverPath setting or install gregorio-lsp for advanced features.'
         );
         return;
     }
+    
+    console.log(`Using Gregorio LSP server at: ${serverModule}`);
 
     // Debug options for the server
     const debugOptions = { execArgv: ['--nolazy', '--inspect=6009'] };
@@ -34,7 +45,7 @@ function activateLSPClient(context) {
             options: debugOptions
         }
     };
-
+    
     // Client options: document selector and synchronization settings
     const clientOptions = {
         documentSelector: [{ scheme: 'file', language: 'gabc' }],
@@ -44,12 +55,15 @@ function activateLSPClient(context) {
         },
         initializationOptions: {
             // Pass configuration to the server
-            maxNumberOfProblems: vscode.workspace.getConfiguration('gregorioLsp').get('maxNumberOfProblems', 1000),
-            enableSemanticValidation: vscode.workspace.getConfiguration('gregorioLsp').get('enableSemanticValidation', true),
-            enableNabcLinesValidation: vscode.workspace.getConfiguration('gregorioLsp').get('enableNabcLinesValidation', true),
-            strictAlternationChecking: vscode.workspace.getConfiguration('gregorioLsp').get('strictAlternationChecking', true),
-            enableQuilismaValidation: vscode.workspace.getConfiguration('gregorioLsp').get('enableQuilismaValidation', true)
-        }
+            maxNumberOfProblems: config.get('maxNumberOfProblems', 1000),
+            enableSemanticValidation: config.get('enableSemanticValidation', true),
+            enableNabcLinesValidation: config.get('enableNabcLinesValidation', true),
+            strictAlternationChecking: config.get('strictAlternationChecking', true),
+            enableQuilismaValidation: config.get('enableQuilismaValidation', true)
+        },
+        // Add tracing configuration
+        outputChannel: vscode.window.createOutputChannel('Gregorio Language Server'),
+        traceOutputChannel: vscode.window.createOutputChannel('Gregorio Language Server Trace')
     };
 
     // Create the language client
@@ -99,10 +113,37 @@ function activateLSPClient(context) {
 
 /**
  * Find the gregorio-lsp server module
- * Tries multiple possible locations
+ * Tries multiple possible locations based on configuration
  */
 function findServerModule() {
-    const possiblePaths = [
+    const config = vscode.workspace.getConfiguration('gregorioLsp');
+    const serverPathConfig = config.get('serverPath', 'bundled');
+    const fs = require('fs');
+    
+    // If external path is configured
+    if (serverPathConfig === 'external') {
+        const externalPath = config.get('externalServerPath', '');
+        if (externalPath) {
+            if (fs.existsSync(externalPath)) {
+                console.log(`Using external Gregorio LSP server: ${externalPath}`);
+                return externalPath;
+            } else {
+                vscode.window.showErrorMessage(
+                    `External LSP server not found at: ${externalPath}. Falling back to bundled server.`
+                );
+            }
+        }
+    }
+    
+    // Try bundled server first (submodule)
+    const bundledPath = path.resolve(__dirname, 'server/out/server.js');
+    if (fs.existsSync(bundledPath)) {
+        console.log(`Using bundled Gregorio LSP server: ${bundledPath}`);
+        return bundledPath;
+    }
+    
+    // Fallback: try other possible locations
+    const fallbackPaths = [
         // In development: adjacent gregorio-lsp project
         path.resolve(__dirname, '../gregorio-lsp/out/server.js'),
         
@@ -113,9 +154,9 @@ function findServerModule() {
         path.resolve(__dirname, '../../gregorio-lsp/out/server.js'),
     ];
 
-    for (const modulePath of possiblePaths) {
+    for (const modulePath of fallbackPaths) {
         try {
-            if (require('fs').existsSync(modulePath)) {
+            if (fs.existsSync(modulePath)) {
                 console.log(`Found Gregorio LSP server at: ${modulePath}`);
                 return modulePath;
             }
@@ -124,6 +165,7 @@ function findServerModule() {
         }
     }
 
+    console.error('Gregorio LSP server not found in any location');
     return null;
 }
 

@@ -1,3 +1,8 @@
 node_modules
 *.gabc
 *.vsix
+
+# LSP Server compiled output
+server/out/
+server/node_modules/
+server/package-lock.json

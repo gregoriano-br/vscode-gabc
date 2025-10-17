@@ -15,20 +15,33 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
   - Quilisma validation with glyph break suggestions
   - Intelligent diagnostics (errors, warnings, information)
   - Status bar indicator for LSP status
+- **Bundled LSP Server**: gregorio-lsp included as Git submodule
+  - No external dependencies required
+  - Automatic compilation on install
+  - Update command: `npm run update-server`
 - **New Command**: "GABC: Restart Language Server" for troubleshooting
-- **Configuration Options**: Five new settings under "Gregorio LSP"
+- **Configuration Options**: Nine new settings under "Gregorio LSP"
+  - `enabled`: Enable/disable LSP entirely
+  - `serverPath`: Choose between bundled or external server
+  - `externalServerPath`: Path to external server (when using external)
   - `maxNumberOfProblems`: Control diagnostic limit
   - `enableSemanticValidation`: Toggle validation
   - `enableNabcLinesValidation`: Toggle NABC alternation checks
   - `strictAlternationChecking`: Error vs warning mode
   - `enableQuilismaValidation`: Toggle quilisma checks
-- **Documentation**: Added `LSP_INTEGRATION.md` with complete setup guide
+  - `trace.server`: Debug communication with server
+- **Documentation**: 
+  - `LSP_INTEGRATION.md`: Complete setup and usage guide
+  - `SERVER_README.md`: Submodule management documentation
 
 ### Changed
 
 - Updated extension activation to include LSP client initialization
 - Enhanced deactivation to properly cleanup LSP resources
 - Added `vscode-languageclient` dependency (v9.0.1)
+- LSP server discovery now prioritizes bundled server
+- Configuration-driven server selection (bundled vs external)
+- Added graceful fallback when external server not found
 
 ## [Unreleased]
 

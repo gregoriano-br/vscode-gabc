@@ -189,6 +189,26 @@
 		"configuration": {
 			"title": "Gregorio LSP",
 			"properties": {
+				"gregorioLsp.enabled": {
+					"type": "boolean",
+					"default": true,
+					"description": "Enable or disable the Gregorio Language Server"
+				},
+				"gregorioLsp.serverPath": {
+					"type": "string",
+					"default": "bundled",
+					"enum": ["bundled", "external"],
+					"enumDescriptions": [
+						"Use the bundled LSP server (default)",
+						"Use an external LSP server (specify path in gregorioLsp.externalServerPath)"
+					],
+					"description": "Select which LSP server to use"
+				},
+				"gregorioLsp.externalServerPath": {
+					"type": "string",
+					"default": "",
+					"description": "Path to external Gregorio LSP server (e.g., /path/to/gregorio-lsp/out/server.js). Only used when serverPath is 'external'."
+				},
 				"gregorioLsp.maxNumberOfProblems": {
 					"type": "number",
 					"default": 1000,
@@ -213,6 +233,12 @@
 					"type": "boolean",
 					"default": true,
 					"description": "Enable quilisma usage validation (glyph break suggestions and ascending motion checks)"
+				},
+				"gregorioLsp.trace.server": {
+					"type": "string",
+					"enum": ["off", "messages", "verbose"],
+					"default": "off",
+					"description": "Traces the communication between VS Code and the language server"
 				}
 			}
 		}
@@ -221,12 +247,19 @@
 		"size": 49988
 	},
 	"scripts": {
+		"compile": "npm run compile:server",
+		"compile:server": "cd server && npm install && npm run compile",
+		"watch": "npm run watch:server",
+		"watch:server": "cd server && npm run watch",
+		"postinstall": "npm run compile:server",
+		"vscode:prepublish": "npm run compile",
 		"test": "node test/grammar.test.js && node test/markup-commands.test.js && node test/snippets.test.js && node test/ligature-conversion.test.js && node test/nabc-extension.test.js",
 		"test:grammar": "node test/grammar.test.js",
 		"test:markup": "node test/markup-commands.test.js",
 		"test:snippets": "node test/snippets.test.js",
 		"test:ligatures": "node test/ligature-conversion.test.js",
-		"test:nabc": "node test/nabc-extension.test.js"
+		"test:nabc": "node test/nabc-extension.test.js",
+		"update-server": "git submodule update --remote server && npm run compile:server"
 	},
 	"dependencies": {
 		"vscode-languageclient": "^9.0.1"
