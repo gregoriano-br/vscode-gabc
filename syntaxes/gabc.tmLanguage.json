@@ -323,7 +323,7 @@
 		"nabc-neume-pattern": {
 			"patterns": [
 				{
-					"begin": "\\b(vi|pu|ta|gr|cl|pe|po|to|ci|sc|pf|sf|tr|st|ds|ts|tg|bv|tv|pq|pr|pi|vs|or|sa|ql|qi|pt|ni|oc|un)([SGM\\->~])?",
+					"begin": "\\b(vi|pu|ta|gr|cl|pe|po|to|ci|sc|pf|sf|tr|st|ds|ts|tg|bv|tv|pr|pi|vs|or|sa|pq|ql|qi|pt|ni|un|oc)([SGM\\->~][0-9]?|[0-9])?",
 					"beginCaptures": {
 						"1": {
 							"name": "keyword.other.neume.nabc.gabc"
@@ -338,7 +338,7 @@
 							"include": "#nabc-elements"
 						}
 					],
-					"comment": "NABC neume with glyph modifiers and following elements"
+					"comment": "NABC neume: 31 St.Gall codes (vi,pu,ta,gr,cl,pe,po,to,ci,sc,pf,sf,tr,st,ds,ts,tg,bv,tv,pr,pi,vs,or,sa,pq,ql,qi,pt,ni) + 2 Laon codes (un,oc) with optional modifiers (S,G,M,-,>,~) optionally followed by variant number"
 				}
 			]
 		},
@@ -359,7 +359,7 @@
 				},
 				{
 					"name": "meta.nabc.subpunctis.gabc",
-					"match": "(su)([tuvwxynqz])?([0-9])",
+					"match": "(su)([tuvwxy])?([0-9]+)",
 					"captures": {
 						"1": {
 							"name": "entity.name.tag.subpunctis-descriptor.nabc.gabc"
@@ -371,11 +371,11 @@
 							"name": "constant.numeric.subpunctis-quantifier.nabc.gabc"
 						}
 					},
-					"comment": "Subpunctis descriptor: su + optional modifier (St. Gall: tuvwxy, Laon: nqzx) + quantifier number"
+					"comment": "Subpunctis descriptor: su + optional modifier (t=tractulus, u=tractulus+episema, v=tractulus+double episema, w=gravis, x=liquescens stropha, y=gravis+episema) + number"
 				},
 				{
 					"name": "meta.nabc.prepunctis.gabc",
-					"match": "(pp)([tuvwxynqz])?([0-9])",
+					"match": "(pp)([tuvwxy])?([0-9]+)",
 					"captures": {
 						"1": {
 							"name": "entity.name.tag.prepunctis-descriptor.nabc.gabc"
@@ -387,11 +387,11 @@
 							"name": "constant.numeric.prepunctis-quantifier.nabc.gabc"
 						}
 					},
-					"comment": "Prepunctis descriptor: pp + optional modifier (St. Gall: tuvwxy, Laon: nqzx) + quantifier number"
+					"comment": "Prepunctis descriptor: pp + optional modifier (t=tractulus, u=tractulus+episema, v=tractulus+double episema, w=gravis, x=liquescens stropha, y=gravis+episema) + number"
 				},
 				{
 					"name": "meta.nabc.significant-letter.gabc",
-					"match": "(ls|lt|pp|su)([a-z]{1,10})([0-9])",
+					"match": "(ls)(al|am|b|c|cm|co|d|e|eq|equ|f|h|hn|hp|i|im|l|m|md|n|nl|nt|p|r|s|sc|simp|sm|sp|st|t|tw|v|vol|x)([1-9])",
 					"captures": {
 						"1": {
 							"name": "entity.name.function.significant-letter.nabc.gabc"
@@ -403,17 +403,23 @@
 							"name": "constant.numeric.significant-letter.position.nabc.gabc"
 						}
 					},
-					"comment": "Significant letter with specifier (1+ chars) and position"
+					"comment": "St.Gall significant letters: ls + shorthand (al,am,b,c,cm,co,d,e,eq,f,i,im,l,m,p,r,sc,sm,st,t,tw,v,vol,x) + position (1-9). Laon adds: a,eq-,equ,eq,f,h,hn,hp,md,n,nl,nt,s,simp,sp,st"
 				},
 				{
-					"name": "entity.name.tag.subprepunctis.nabc.gabc",
-					"match": "\\[[1-4]\\]",
-					"comment": "Subpunctis/prepunctis descriptors"
-				},
-				{
-					"name": "entity.name.tag.tironian.nabc.gabc",
-					"match": "\\{[a-np]\\}",
-					"comment": "Tironian letters"
+					"name": "meta.nabc.tironian.gabc",
+					"match": "(lt)(i|do|dr|dx|ps|qm|sb|se|sj|sl|sn|sp|sr|st|us)([1-9])",
+					"captures": {
+						"1": {
+							"name": "entity.name.function.tironian.nabc.gabc"
+						},
+						"2": {
+							"name": "variable.parameter.tironian.specifier.nabc.gabc"
+						},
+						"3": {
+							"name": "constant.numeric.tironian.position.nabc.gabc"
+						}
+					},
+					"comment": "Laon tironian notes: lt + shorthand (i,do,dr,dx,ps,qm,sb,se,sj,sl,sn,sp,sr,st,us) + position (1-9, except 5)"
 				},
 				{
 					"name": "meta.pitch-descriptor.simple.nabc.gabc",
@@ -436,20 +442,7 @@
 				{
 					"name": "constant.character.spacing.nabc.gabc",
 					"match": "//+|/|``|`",
-					"comment": "NABC horizontal spacing adjustments"
-				},
-				{
-					"name": "meta.nabc.modifier.gabc",
-					"match": "(hh|pohh|pqhh|qlhh|clhh|tohh|pihhppt|toS|peS|ciS|orhg|pe-|cl-|vi-|to>?|to-|im|sut?|ppt)([0-9])?",
-					"captures": {
-						"1": {
-							"name": "entity.name.tag.modifier.complex.nabc.gabc"
-						},
-						"2": {
-							"name": "constant.numeric.modifier.value.nabc.gabc"
-						}
-					},
-					"comment": "NABC modifiers with optional numeric value (removed lss variants to prevent conflict)"
+					"comment": "NABC horizontal spacing adjustments: // (nabclargerspace right), / (nabcinterelementspace right), `` (nabclargerspace left), ` (nabcinterelementspace left)"
 				}
 			]
 		},
