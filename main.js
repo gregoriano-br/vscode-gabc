@@ -4,6 +4,7 @@ const vscode = require('vscode');
 const fs = require('fs');
 const path = require('path');
 const { activateLSPClient } = require('./lsp-client');
+const { activateTreeSitterProviders, reloadTreeSitter } = require('./tree-sitter-provider');
 
 // This Map will store references to your active webview panels
 // keyed by the URI of the GABC document they are previewing.
@@ -15,14 +16,27 @@ const activePanels = new Map();
  * @param {vscode.ExtensionContext} context
  */
 function activate(context) {
+    console.log('Activating Gregorio GABC extension...');
+
     // Activate LSP client for advanced language features
     try {
         activateLSPClient(context);
-        console.log('Gregorio LSP integration activated');
+        console.log('✅ Gregorio LSP integration activated');
     } catch (error) {
-        console.warn('Failed to activate Gregorio LSP:', error);
+        console.warn('⚠️  Failed to activate Gregorio LSP:', error);
         // Continue with basic extension functionality
     }
+
+    // Activate tree-sitter providers for semantic highlighting and code intelligence
+    try {
+        activateTreeSitterProviders(context);
+        console.log('✅ Tree-sitter providers activation attempted');
+    } catch (error) {
+        console.warn('⚠️  Failed to activate tree-sitter providers:', error);
+        console.log('📝 Extension will use TextMate grammar fallback');
+        // Continue with TextMate grammar only
+    }
+
     // Status bar item for NABC extension indication
     let statusBarItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 100);
     context.subscriptions.push(statusBarItem);
@@ -82,6 +96,17 @@ function activate(context) {
         }
     });
     context.subscriptions.push(restartLspServer);
+
+    // Command: Reload Tree-sitter Parser
+    let reloadTreeSitterCmd = vscode.commands.registerCommand('gabc.reloadTreeSitter', async () => {
+        try {
+            reloadTreeSitter(context);
+            vscode.window.showInformationMessage('Tree-sitter parser reloaded successfully.');
+        } catch (error) {
+            vscode.window.showErrorMessage(`Failed to reload tree-sitter: ${error.message}`);
+        }
+    });
+    context.subscriptions.push(reloadTreeSitterCmd);
 
     // Command: Convert ligatures to <sp> tags (except header)
     let convertLigaturesToTags = vscode.commands.registerCommand('gabc.convertLigaturesToTags', async () => {

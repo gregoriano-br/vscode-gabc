@@ -1,10 +1,14 @@
 # Gregorio LSP Integration
 
-This document describes the integration of the Gregorio Language Server Protocol (LSP) with the VS Code GABC extension.
+This document describes the integration of the Gregorio Language Server Protocol (LSP) and Tree-sitter parser with the VS Code GABC extension.
 
 ## Overview
 
-The VS Code GABC extension now includes optional integration with `gregorio-lsp`, providing advanced language features such as:
+The VS Code GABC extension now includes two powerful analysis systems:
+
+### 1. Language Server (LSP)
+
+Provides advanced language features:
 
 - ✅ **Real-time semantic validation** of GABC/NABC files
 - ✅ **Intelligent diagnostics** with error, warning, and information messages
@@ -14,6 +18,18 @@ The VS Code GABC extension now includes optional integration with `gregorio-lsp`
 - 🔜 **Auto-completion** for headers and notation elements
 - 🔜 **Hover information** with detailed documentation
 - 🔜 **Code actions** for automatic fixes
+
+### 2. Tree-sitter Parser
+
+Provides enhanced editor experience:
+
+- ✅ **Semantic highlighting** (context-aware syntax highlighting)
+- ✅ **Document symbols** (outline view with headers and music sections)
+- ✅ **Code folding** (structural folding of headers and music)
+- ✅ **Smart selection** (expand selection based on syntax tree)
+- ✅ **Error recovery** (continues highlighting even with syntax errors)
+
+**Both systems work together:** Tree-sitter provides fast client-side features (highlighting, outline), while LSP provides deep semantic validation. See [TREE_SITTER_INTEGRATION.md](./TREE_SITTER_INTEGRATION.md) for details.
 
 ## Setup
 
@@ -238,6 +254,69 @@ The extension shows LSP status in the status bar:
 - **✓ Gregorio LSP** - Server running normally
 - **⟳ Gregorio LSP** - Server starting
 - **⚠ Gregorio LSP** - Server stopped or error
+
+## Tree-sitter Configuration
+
+The extension includes **tree-sitter-gregorio** as a bundled parser for enhanced editor features.
+
+### Available Settings
+
+#### `gregorioTreeSitter.enabled`
+- **Type:** `boolean`
+- **Default:** `true`
+- **Description:** Enable tree-sitter semantic highlighting and code intelligence
+
+#### `gregorioTreeSitter.bundledPath`
+- **Type:** `string`
+- **Default:** `"parser"`
+- **Description:** Path to bundled tree-sitter-gregorio (relative to extension root)
+
+#### `gregorioTreeSitter.externalPath`
+- **Type:** `string`
+- **Default:** `""`
+- **Description:** Path to external tree-sitter-gregorio installation (leave empty for bundled)
+
+### Tree-sitter Features
+
+When enabled, tree-sitter provides:
+
+1. **Semantic Highlighting**: Context-aware syntax highlighting that understands GABC vs NABC context
+2. **Document Outline** (Ctrl+Shift+O): Hierarchical view of headers and music sections
+3. **Code Folding**: Fold headers and music sections based on syntax tree structure
+4. **Smart Selection** (Shift+Alt+Right): Expand selection intelligently based on syntax nodes
+
+### Configuration Examples
+
+#### Use Bundled Parser (Default)
+```json
+{
+  "gregorioTreeSitter.enabled": true,
+  "gregorioTreeSitter.bundledPath": "parser"
+}
+```
+
+#### Use External Parser (Development)
+```json
+{
+  "gregorioTreeSitter.enabled": true,
+  "gregorioTreeSitter.externalPath": "/home/dev/tree-sitter-gregorio"
+}
+```
+
+#### Disable Tree-sitter
+```json
+{
+  "gregorioTreeSitter.enabled": false
+}
+```
+
+The extension will fall back to TextMate grammar (still works, but with fewer features).
+
+### Commands
+
+- **GABC: Reload Tree-sitter Parser**: Reload parser configuration without restarting VS Code
+
+See [PARSER_README.md](./PARSER_README.md) for detailed submodule management and [TREE_SITTER_INTEGRATION.md](./TREE_SITTER_INTEGRATION.md) for technical details.
 
 ## Diagnostic Codes
 

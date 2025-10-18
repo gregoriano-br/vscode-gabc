@@ -124,6 +124,11 @@
 				"icon": "$(debug-restart)"
 			},
 			{
+				"command": "gabc.reloadTreeSitter",
+				"title": "GABC: Reload Tree-sitter Parser",
+				"icon": "$(refresh)"
+			},
+			{
 				"command": "gabc.transposeRegionUp",
 				"title": "GABC: Transpose Region Up"
 			},
@@ -239,6 +244,21 @@
 					"enum": ["off", "messages", "verbose"],
 					"default": "off",
 					"description": "Traces the communication between VS Code and the language server"
+				},
+				"gregorioTreeSitter.enabled": {
+					"type": "boolean",
+					"default": true,
+					"description": "Enable tree-sitter semantic highlighting and code intelligence features"
+				},
+				"gregorioTreeSitter.bundledPath": {
+					"type": "string",
+					"default": "parser",
+					"description": "Path to bundled tree-sitter-gregorio parser (relative to extension root)"
+				},
+				"gregorioTreeSitter.externalPath": {
+					"type": "string",
+					"default": "",
+					"description": "Path to external tree-sitter-gregorio installation (leave empty to use bundled parser)"
 				}
 			}
 		}
@@ -247,11 +267,13 @@
 		"size": 49988
 	},
 	"scripts": {
-		"compile": "npm run compile:server",
+		"compile": "npm run compile:server && npm run compile:parser",
 		"compile:server": "cd server && npm install && npm run compile",
+		"compile:parser": "cd parser && npx tree-sitter generate && npm install",
 		"watch": "npm run watch:server",
 		"watch:server": "cd server && npm run watch",
-		"postinstall": "npm run compile:server",
+		"watch:parser": "cd parser && npm run build-wasm",
+		"postinstall": "npm run compile:server && npm run compile:parser",
 		"vscode:prepublish": "npm run compile",
 		"test": "node test/grammar.test.js && node test/markup-commands.test.js && node test/snippets.test.js && node test/ligature-conversion.test.js && node test/nabc-extension.test.js",
 		"test:grammar": "node test/grammar.test.js",
@@ -259,9 +281,11 @@
 		"test:snippets": "node test/snippets.test.js",
 		"test:ligatures": "node test/ligature-conversion.test.js",
 		"test:nabc": "node test/nabc-extension.test.js",
-		"update-server": "git submodule update --remote server && npm run compile:server"
+		"update-server": "git submodule update --remote server && npm run compile:server",
+		"update-parser": "git submodule update --remote parser && npm run compile:parser"
 	},
 	"dependencies": {
-		"vscode-languageclient": "^9.0.1"
+		"vscode-languageclient": "^9.0.1",
+		"tree-sitter": "^0.21.0"
 	}
 }

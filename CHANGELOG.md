@@ -4,6 +4,44 @@ All notable changes to the "vscode-gabc" extension will be documented in this fi
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## [1.3.0] - 2025-10-18
+
+### Added
+
+- **Tree-sitter Integration**: Integrated with `tree-sitter-gregorio` for enhanced editor experience
+  - Semantic highlighting with context awareness (GABC vs NABC)
+  - Document symbols provider (outline view with headers and music sections)
+  - Code folding provider (structural folding based on syntax tree)
+  - Smart selection provider (expand selection intelligently)
+  - Error recovery (continues highlighting even with syntax errors)
+- **Bundled Tree-sitter Parser**: tree-sitter-gregorio included as Git submodule (`parser/`)
+  - No external installation required for most users
+  - Automatic compilation on install
+  - Update command: `npm run update-parser`
+- **New Command**: "GABC: Reload Tree-sitter Parser" for configuration refresh
+- **Configuration Options**: Three new settings under "Gregorio Tree-sitter"
+  - `gregorioTreeSitter.enabled`: Enable/disable tree-sitter features
+  - `gregorioTreeSitter.bundledPath`: Path to bundled parser (default: "parser")
+  - `gregorioTreeSitter.externalPath`: Path to external parser (for development)
+- **Documentation**:
+  - `TREE_SITTER_INTEGRATION.md`: Complete integration guide with technical details
+  - `TREE_SITTER_COMPARISON.md`: Visual comparison of TextMate vs Tree-sitter
+  - `TREE_SITTER_EXAMPLE.md`: Implementation examples and testing guide
+  - `PARSER_README.md`: Submodule management and troubleshooting
+  - Updated `LSP_INTEGRATION.md` with tree-sitter information
+- **Hybrid Architecture**: TextMate + Tree-sitter working together
+  - TextMate provides universal fallback
+  - Tree-sitter enhances with semantic features
+  - VS Code automatically merges both for best experience
+
+### Changed
+
+- Extended `main.js` to activate tree-sitter providers
+- Added `tree-sitter` dependency (v0.21.0)
+- Updated `.gitignore` to exclude parser build artifacts
+- Enhanced compile scripts to include parser compilation
+- Improved extension activation logging with clearer status messages
+
 ## [1.2.0] - 2025-10-17
 
 ### Added

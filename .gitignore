@@ -6,3 +6,11 @@ node_modules
 server/out/
 server/node_modules/
 server/package-lock.json
+
+# Tree-sitter parser build artifacts
+parser/node_modules/
+parser/build/
+parser/package-lock.json
+parser/*.wasm
+parser/src/parser.c
+parser/src/tree_sitter/
