@@ -577,6 +577,9 @@
 					"include": "#gabc-alterations"
 				},
 				{
+					"include": "#gabc-pitch-modifiers"
+				},
+				{
 					"include": "#gabc-pitches"
 				},
 				{
@@ -617,6 +620,9 @@
 							"include": "#gabc-alterations"
 						},
 						{
+							"include": "#gabc-pitch-modifiers"
+						},
+						{
 							"include": "#gabc-pitches"
 						},
 						{
@@ -646,7 +652,58 @@
 				}
 			]
 		},
+		"gabc-pitch-modifiers": {
+			"comment": "Composite pitch+modifier descriptors. Pitch and modifier receive entity.name.class scope for unified appearance.",
+			"patterns": [
+				{
+					"name": "meta.pitch-modifier.oriscus.gabc",
+					"match": "([a-npA-NP])([oO])([01])?",
+					"captures": {
+						"1": {
+							"name": "entity.name.class.pitch-base.gabc"
+						},
+						"2": {
+							"name": "entity.name.class.modifier.oriscus.gabc"
+						},
+						"3": {
+							"name": "constant.numeric.modifier-suffix.gabc"
+						}
+					},
+					"comment": "Pitch+oriscus: letter + o/O + optional suffix (0/1). Examples: go, ho1, fO0"
+				},
+				{
+					"name": "meta.pitch-modifier.special.gabc",
+					"match": "([a-npA-NP])(r)([0-8])",
+					"captures": {
+						"1": {
+							"name": "entity.name.class.pitch-base.gabc"
+						},
+						"2": {
+							"name": "entity.name.class.modifier.cavum.gabc"
+						},
+						"3": {
+							"name": "constant.numeric.modifier-variant.gabc"
+						}
+					},
+					"comment": "Pitch+special r modifier: letter + r + digit (0-8). Examples: gr1, fr0, hr8"
+				},
+				{
+					"name": "meta.pitch-modifier.simple.gabc",
+					"match": "([a-npA-NP])([qwWvVs~<>=rR.])",
+					"captures": {
+						"1": {
+							"name": "entity.name.class.pitch-base.gabc"
+						},
+						"2": {
+							"name": "entity.name.class.modifier.simple.gabc"
+						}
+					},
+					"comment": "Pitch+simple modifier: letter + single modifier character. Examples: gw (quilisma), fv (virga), h< (liquescent). Must be defined AFTER pitch+oriscus and pitch+special to avoid conflicts."
+				}
+			]
+		},
 		"gabc-modifiers": {
+			"comment": "Standalone modifier characters (fallback patterns when not preceded by pitch)",
 			"patterns": [
 				{
 					"name": "variable.parameter.modifier.oriscus.gabc",
@@ -701,7 +758,7 @@
 		"gabc-alterations": {
 			"patterns": [
 				{
-					"name": "entity.name.class.alteration.gabc",
+					"name": "string.regexp.alteration.gabc",
 					"match": "[a-np-sA-NP-S][xy#]",
 					"comment": "Alterations with pitch: gx (g+natural), fy (f+sharp), h# (h+sharp) - captures note+accidental together"
 				}
