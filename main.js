@@ -115,9 +115,9 @@ function activate(context) {
         vscode.window.showInformationMessage('<sp> tags converted to ligatures.');
     });
     context.subscriptions.push(convertTagsToLigatures);
-    console.log('Your "GABC Gregorian Chant Notation" extension is now active!');
+    console.log('Your "Gregorio" extension is now active!');
 
-    // Register the command that will show the GABC preview.
+    // Register the command that will show the Gregorio preview.
     // The command ID here MUST match the "command" field in package.json's "commands" and "menus" sections.
     let disposable = vscode.commands.registerCommand('gabcsviewer.showGabcsPreview', () => {
         // Get the currently active text editor

@@ -1,6 +1,6 @@
-# GABC Snippets
+# Gregorio Snippets
 
-This document describes the code snippets available for GABC Gregorian Chant Notation files.
+This document describes the code snippets available for Gregorio (`.gabc`) Gregorian chant notation files.
 
 ## Available Snippets
 
@@ -124,11 +124,11 @@ These snippets generate standard GABC markup for liturgical elements:
 
 ## Integration with Other Features
 
-These snippets work alongside other GABC extension features:
+These snippets work alongside other Gregorio extension features:
 
 - **Markup Commands** - Use `Ctrl+Alt+C` to add color markup to existing text
 - **Syntax Highlighting** - Snippets generate properly highlighted GABC markup
-- **Preview** - Generated markup will render correctly in the GABC preview
+- **Preview** - Generated markup will render correctly in the Gregorio preview
 
 ## Technical Notes
 
