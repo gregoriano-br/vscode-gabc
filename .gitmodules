@@ -1,6 +1,0 @@
-[submodule "server"]
-	path = server
-	url = https://github.com/AISCGre-BR/gregorio-lsp.git
-[submodule "parser"]
-	path = parser
-	url = https://github.com/AISCGre-BR/tree-sitter-gregorio.git

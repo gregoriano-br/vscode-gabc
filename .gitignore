@@ -2,15 +2,18 @@ node_modules
 *.gabc
 *.vsix
 
-# LSP Server compiled output
-server/out/
-server/node_modules/
-server/package-lock.json
+# Dependencies installed via scripts (not submodules)
+# These are downloaded and compiled during npm install
+server/
+parser/
 
-# Tree-sitter parser build artifacts
-parser/node_modules/
-parser/build/
-parser/package-lock.json
-parser/*.wasm
-parser/src/parser.c
-parser/src/tree_sitter/
+# Legacy: Keep these for reference if migrating from old structure
+# server/out/
+# server/node_modules/
+# server/package-lock.json
+# parser/node_modules/
+# parser/build/
+# parser/package-lock.json
+# parser/*.wasm
+# parser/src/parser.c
+# parser/src/tree_sitter/

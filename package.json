@@ -267,13 +267,14 @@
 		"size": 49988
 	},
 	"scripts": {
-		"compile": "npm run compile:server && npm run compile:parser",
+		"install-deps": "node scripts/install-deps.js",
+		"compile": "npm run install-deps",
 		"compile:server": "cd server && npm install && npm run compile",
 		"compile:parser": "cd parser && npx tree-sitter generate && npm install",
 		"watch": "npm run watch:server",
 		"watch:server": "cd server && npm run watch",
 		"watch:parser": "cd parser && npm run build-wasm",
-		"postinstall": "npm run compile:server && npm run compile:parser",
+		"postinstall": "npm run install-deps",
 		"vscode:prepublish": "npm run compile",
 		"test": "node test/grammar.test.js && node test/markup-commands.test.js && node test/snippets.test.js && node test/ligature-conversion.test.js && node test/nabc-extension.test.js",
 		"test:grammar": "node test/grammar.test.js",
@@ -281,8 +282,8 @@
 		"test:snippets": "node test/snippets.test.js",
 		"test:ligatures": "node test/ligature-conversion.test.js",
 		"test:nabc": "node test/nabc-extension.test.js",
-		"update-server": "git submodule update --remote server && npm run compile:server",
-		"update-parser": "git submodule update --remote parser && npm run compile:parser"
+		"update-server": "cd server && git fetch --tags && git checkout $(git describe --tags --abbrev=0) && cd .. && npm run compile:server",
+		"update-parser": "cd parser && git fetch --tags && git checkout $(git describe --tags --abbrev=0) && cd .. && npm run compile:parser"
 	},
 	"dependencies": {
 		"vscode-languageclient": "^9.0.1",
