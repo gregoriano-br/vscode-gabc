@@ -1,6 +1,6 @@
-# GABC Markup Commands
+# Gregorio Markup Commands
 
-This document describes the new markup commands added to the GABC Gregorian Chant Notation extension.
+This document describes the markup commands available in the Gregorio extension for Gregorian chant notation.
 
 ## Overview
 
@@ -65,13 +65,13 @@ The commands intelligently detect syllables by:
 
 All commands are also available through VS Code's Command Palette (`Ctrl+Shift+P`):
 
-- `GABC: Add Bold Markup to Syllables`
-- `GABC: Add Italic Markup to Syllables`
-- `GABC: Add Color Markup to Syllables`
-- `GABC: Add Small Caps Markup to Syllables`
-- `GABC: Add Underline Markup to Syllables`
-- `GABC: Add Teletype Markup to Syllables`
-- `GABC: Remove All Markup from Syllables`
+- `Gregorio: Add Bold Markup to Syllables`
+- `Gregorio: Add Italic Markup to Syllables`
+- `Gregorio: Add Color Markup to Syllables`
+- `Gregorio: Add Small Caps Markup to Syllables`
+- `Gregorio: Add Underline Markup to Syllables`
+- `Gregorio: Add Teletype Markup to Syllables`
+- `Gregorio: Remove All Markup from Syllables`
 
 ## Tips
 
@@ -82,11 +82,11 @@ All commands are also available through VS Code's Command Palette (`Ctrl+Shift+P
 
 ## Integration with Existing Commands
 
-These markup commands work alongside the existing GABC extension features:
+These markup commands work alongside the existing Gregorio extension features:
 
 - **Transpose Region Up/Down** (`Ctrl+Alt+±`)
 - **Fill Empty Parentheses** (`Ctrl+Alt+L`)
-- **GABC Preview** (Editor toolbar button)
+- **Gregorio Preview** (Editor toolbar button)
 
 ## Technical Notes
 

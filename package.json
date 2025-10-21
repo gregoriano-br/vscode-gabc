@@ -1,8 +1,8 @@
 {
-	"name": "gabc-gregorian-chant-notation",
-	"publisher": "gregoriano-br",
-	"displayName": "GABC Gregorian Chant Notation",
-	"description": "Adds support for GABC Gregorian Chant Notation syntax highlighting and rendering (including NABC extended notation for adiastematic neumes)",
+	"name": "gregorio",
+	"publisher": "AISCGre-BR",
+	"displayName": "Gregorio",
+	"description": "Adds support for Gregorio project files with syntax highlighting, snippets, and editing commands for GABC Gregorian Chant Notation (including NABC extended notation for ancient neumes)",
 	"version": "1.2.0",
 	"icon": "images/icon.png",
 	"author": {
@@ -16,7 +16,7 @@
 		"Programming Languages"
 	],
 	"repository": {
-		"url": "https://github.com/gregoriano-br/vscode-gabc"
+		"url": "https://github.com/AISCGre-BR/vscode-gregorio"
 	},
 	"main": "main.js",
 	"activationEvents": [
@@ -115,7 +115,7 @@
 		"commands": [
 			{
 				"command": "gabcsviewer.showGabcsPreview",
-				"title": "GABC: Show Preview",
+				"title": "Gregorio: Show Preview",
 				"icon": "$(open-preview)"
 			},
 			{
@@ -130,56 +130,56 @@
 			},
 			{
 				"command": "gabc.transposeRegionUp",
-				"title": "GABC: Transpose Region Up"
+				"title": "Gregorio: Transpose Region Up"
 			},
 			{
 				"command": "gabc.transposeRegionDown",
-				"title": "GABC: Transpose Region Down"
+				"title": "Gregorio: Transpose Region Down"
 			},
 			{
 				"command": "gabc.fillParens",
-				"title": "GABC: Fill Empty Parentheses"
+				"title": "Gregorio: Fill Empty Parentheses"
 			},
 			{
 				"command": "gabc.addBoldMarkup",
-				"title": "GABC: Add Bold Markup to Syllables",
+				"title": "Gregorio: Add Bold Markup to Syllables",
 				"icon": "$(bold)"
 			},
 			{
 				"command": "gabc.addItalicMarkup",
-				"title": "GABC: Add Italic Markup to Syllables",
+				"title": "Gregorio: Add Italic Markup to Syllables",
 				"icon": "$(italic)"
 			},
 			{
 				"command": "gabc.addColorMarkup",
-				"title": "GABC: Add Color Markup to Syllables",
+				"title": "Gregorio: Add Color Markup to Syllables",
 				"icon": "$(symbol-color)"
 			},
 			{
 				"command": "gabc.addSmallCapsMarkup",
-				"title": "GABC: Add Small Caps Markup to Syllables"
+				"title": "Gregorio: Add Small Caps Markup to Syllables"
 			},
 			{
 				"command": "gabc.addUnderlineMarkup",
-				"title": "GABC: Add Underline Markup to Syllables",
+				"title": "Gregorio: Add Underline Markup to Syllables",
 				"icon": "$(underline)"
 			},
 			{
 				"command": "gabc.addTeletypeMarkup",
-				"title": "GABC: Add Teletype Markup to Syllables"
+				"title": "Gregorio: Add Teletype Markup to Syllables"
 			},
 			{
 				"command": "gabc.removeAllMarkup",
-				"title": "GABC: Remove All Markup from Syllables",
+				"title": "Gregorio: Remove All Markup from Syllables",
 				"icon": "$(clear-all)"
 			},
 			{
 				"command": "gabc.convertLigaturesToTags",
-				"title": "GABC: Convert Ligatures to <sp> Tags"
+				"title": "Gregorio: Convert Ligatures to <sp> Tags"
 			},
 			{
 				"command": "gabc.convertTagsToLigatures",
-				"title": "GABC: Convert <sp> Tags to Ligatures"
+				"title": "Gregorio: Convert <sp> Tags to Ligatures"
 			}
 		],
 		"menus": {
