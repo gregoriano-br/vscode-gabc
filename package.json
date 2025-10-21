@@ -3,7 +3,7 @@
 	"publisher": "AISCGre-BR",
 	"displayName": "Gregorio",
 	"description": "Adds support for Gregorio project files with syntax highlighting, snippets, and editing commands for GABC Gregorian Chant Notation (including NABC extended notation for ancient neumes)",
-	"version": "1.1.0",
+	"version": "1.2.0",
 	"icon": "images/icon.png",
 	"author": {
 		"name": "Laércio de Sousa",
@@ -119,6 +119,16 @@
 				"icon": "$(open-preview)"
 			},
 			{
+				"command": "gabc.restartLspServer",
+				"title": "GABC: Restart Language Server",
+				"icon": "$(debug-restart)"
+			},
+			{
+				"command": "gabc.reloadTreeSitter",
+				"title": "GABC: Reload Tree-sitter Parser",
+				"icon": "$(refresh)"
+			},
+			{
 				"command": "gabc.transposeRegionUp",
 				"title": "Gregorio: Transpose Region Up"
 			},
@@ -180,18 +190,103 @@
 					"group": "navigation"
 				}
 			]
+		},
+		"configuration": {
+			"title": "Gregorio LSP",
+			"properties": {
+				"gregorioLsp.enabled": {
+					"type": "boolean",
+					"default": true,
+					"description": "Enable or disable the Gregorio Language Server"
+				},
+				"gregorioLsp.serverPath": {
+					"type": "string",
+					"default": "bundled",
+					"enum": ["bundled", "external"],
+					"enumDescriptions": [
+						"Use the bundled LSP server (default)",
+						"Use an external LSP server (specify path in gregorioLsp.externalServerPath)"
+					],
+					"description": "Select which LSP server to use"
+				},
+				"gregorioLsp.externalServerPath": {
+					"type": "string",
+					"default": "",
+					"description": "Path to external Gregorio LSP server (e.g., /path/to/gregorio-lsp/out/server.js). Only used when serverPath is 'external'."
+				},
+				"gregorioLsp.maxNumberOfProblems": {
+					"type": "number",
+					"default": 1000,
+					"description": "Maximum number of problems to be reported by the language server"
+				},
+				"gregorioLsp.enableSemanticValidation": {
+					"type": "boolean",
+					"default": true,
+					"description": "Enable complete semantic validation of GABC files"
+				},
+				"gregorioLsp.enableNabcLinesValidation": {
+					"type": "boolean",
+					"default": true,
+					"description": "Enable NABC-lines alternation validation"
+				},
+				"gregorioLsp.strictAlternationChecking": {
+					"type": "boolean",
+					"default": true,
+					"description": "Treat NABC-lines alternation errors as errors (true) or warnings (false)"
+				},
+				"gregorioLsp.enableQuilismaValidation": {
+					"type": "boolean",
+					"default": true,
+					"description": "Enable quilisma usage validation (glyph break suggestions and ascending motion checks)"
+				},
+				"gregorioLsp.trace.server": {
+					"type": "string",
+					"enum": ["off", "messages", "verbose"],
+					"default": "off",
+					"description": "Traces the communication between VS Code and the language server"
+				},
+				"gregorioTreeSitter.enabled": {
+					"type": "boolean",
+					"default": true,
+					"description": "Enable tree-sitter semantic highlighting and code intelligence features"
+				},
+				"gregorioTreeSitter.bundledPath": {
+					"type": "string",
+					"default": "parser",
+					"description": "Path to bundled tree-sitter-gregorio parser (relative to extension root)"
+				},
+				"gregorioTreeSitter.externalPath": {
+					"type": "string",
+					"default": "",
+					"description": "Path to external tree-sitter-gregorio installation (leave empty to use bundled parser)"
+				}
+			}
 		}
 	},
 	"__metadata": {
 		"size": 49988
-	}
-	,
+	},
 	"scripts": {
+		"install-deps": "node scripts/install-deps.js",
+		"compile": "npm run install-deps",
+		"compile:server": "cd server && npm install && npm run compile",
+		"compile:parser": "cd parser && npx tree-sitter generate && npm install",
+		"watch": "npm run watch:server",
+		"watch:server": "cd server && npm run watch",
+		"watch:parser": "cd parser && npm run build-wasm",
+		"postinstall": "npm run install-deps",
+		"vscode:prepublish": "npm run compile",
 		"test": "node test/grammar.test.js && node test/markup-commands.test.js && node test/snippets.test.js && node test/ligature-conversion.test.js && node test/nabc-extension.test.js",
 		"test:grammar": "node test/grammar.test.js",
 		"test:markup": "node test/markup-commands.test.js",
 		"test:snippets": "node test/snippets.test.js",
 		"test:ligatures": "node test/ligature-conversion.test.js",
-		"test:nabc": "node test/nabc-extension.test.js"
+		"test:nabc": "node test/nabc-extension.test.js",
+		"update-server": "cd server && git fetch --tags && git checkout $(git describe --tags --abbrev=0) && cd .. && npm run compile:server",
+		"update-parser": "cd parser && git fetch --tags && git checkout $(git describe --tags --abbrev=0) && cd .. && npm run compile:parser"
+	},
+	"dependencies": {
+		"vscode-languageclient": "^9.0.1",
+		"tree-sitter": "^0.21.0"
 	}
 }
