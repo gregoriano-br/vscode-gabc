@@ -20,11 +20,20 @@ NC='\033[0m' # No Color
 get_latest_version() {
     local repo_url=$1
     
-    # Try to get latest release tag from GitHub API
-    local api_url="https://api.github.com/repos/${repo_url}/releases/latest"
-    local latest_tag=$(curl -s "$api_url" | grep '"tag_name":' | sed -E 's/.*"tag_name": "([^"]+)".*/\1/' 2>/dev/null)
+    # Try to get latest release from GitHub API
+    local release_url="https://api.github.com/repos/${repo_url}/releases/latest"
+    local release_tag=$(curl -s "$release_url" | grep '"tag_name":' | sed -E 's/.*"tag_name": "([^"]+)".*/\1/' 2>/dev/null)
     
-    if [ -n "$latest_tag" ] && [ "$latest_tag" != "Not Found" ]; then
+    if [ -n "$release_tag" ] && [ "$release_tag" != "Not Found" ]; then
+        echo "$release_tag"
+        return
+    fi
+    
+    # No release found, try to get latest tag
+    local tags_url="https://api.github.com/repos/${repo_url}/tags"
+    local latest_tag=$(curl -s "$tags_url" | grep '"name":' | head -1 | sed -E 's/.*"name": "([^"]+)".*/\1/' 2>/dev/null)
+    
+    if [ -n "$latest_tag" ]; then
         echo "$latest_tag"
     else
         echo "main"

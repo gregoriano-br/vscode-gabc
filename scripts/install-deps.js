@@ -27,13 +27,12 @@ function log(message, color = 'reset') {
 }
 
 /**
- * Fetch latest release tag from GitHub API
+ * Get latest tag from GitHub API
+ * Used when no formal releases exist
  */
-function getLatestRelease(owner, repo) {
-    return new Promise((resolve, reject) => {
-        const url = `https://api.github.com/repos/${owner}/${repo}/releases/latest`;
-        
-        log(`Checking latest release for ${repo}...`, 'yellow');
+function getLatestTag(owner, repo) {
+    return new Promise((resolve) => {
+        const url = `https://api.github.com/repos/${owner}/${repo}/tags`;
         
         https.get(url, {
             headers: { 'User-Agent': 'vscode-gregorio-installer' }
@@ -43,23 +42,75 @@ function getLatestRelease(owner, repo) {
             res.on('data', chunk => data += chunk);
             res.on('end', () => {
                 try {
+                    const tags = JSON.parse(data);
+                    if (Array.isArray(tags) && tags.length > 0 && tags[0].name) {
+                        resolve(tags[0].name);
+                    } else {
+                        resolve(null);
+                    }
+                } catch (e) {
+                    resolve(null);
+                }
+            });
+        }).on('error', () => {
+            resolve(null);
+        });
+    });
+}
+
+/**
+ * Get latest release version from GitHub API
+ * Falls back to latest tag if no releases found
+ * Falls back to 'main' if no tags found
+ */
+function getLatestRelease(owner, repo) {
+    return new Promise(async (resolve) => {
+        const releaseUrl = `https://api.github.com/repos/${owner}/${repo}/releases/latest`;
+        
+        log(`Checking latest release for ${repo}...`, 'yellow');
+        
+        https.get(releaseUrl, {
+            headers: { 'User-Agent': 'vscode-gregorio-installer' }
+        }, (res) => {
+            let data = '';
+            
+            res.on('data', chunk => data += chunk);
+            res.on('end', async () => {
+                try {
                     const json = JSON.parse(data);
                     if (json.tag_name) {
                         log(`✓ Found latest release: ${json.tag_name}`, 'green');
                         resolve(json.tag_name);
-                    } else {
-                        log('⚠ No releases found, using main branch', 'yellow');
-                        resolve('main');
+                        return;
                     }
                 } catch (e) {
-                    log('⚠ Could not parse response, using main branch', 'yellow');
+                    // Not a release, try tags
+                }
+                
+                // No release found, try latest tag
+                log('⚠ No releases found, checking for tags...', 'yellow');
+                const tag = await getLatestTag(owner, repo);
+                
+                if (tag) {
+                    log(`✓ Found latest tag: ${tag}`, 'green');
+                    resolve(tag);
+                } else {
+                    log('⚠ No tags found, using main branch', 'yellow');
                     resolve('main');
                 }
             });
-        }).on('error', (err) => {
+        }).on('error', async (err) => {
             log(`⚠ Error fetching release info: ${err.message}`, 'yellow');
-            log('⚠ Falling back to main branch', 'yellow');
-            resolve('main');
+            
+            // Try tags as fallback
+            const tag = await getLatestTag(owner, repo);
+            if (tag) {
+                log(`✓ Found latest tag: ${tag}`, 'green');
+                resolve(tag);
+            } else {
+                log('⚠ Falling back to main branch', 'yellow');
+                resolve('main');
+            }
         });
     });
 }
