@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"gregorioLsp.enabled": true,
+		"gregorioLsp.trace.server": "verbose",
+		"gregorioLsp.enableSemanticValidation": true,
+		"gregorioLsp.enableNabcLinesValidation": true,
+		"gregorioLsp.strictAlternationChecking": true
+	}
+}
