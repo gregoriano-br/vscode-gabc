@@ -117,58 +117,6 @@ function activate(context) {
     context.subscriptions.push(convertTagsToLigatures);
     console.log('Your "Gregorio" extension is now active!');
 
-    // Register the command that will show the Gregorio preview.
-    // The command ID here MUST match the "command" field in package.json's "commands" and "menus" sections.
-    let disposable = vscode.commands.registerCommand('gabcsviewer.showGabcsPreview', () => {
-        // Get the currently active text editor
-        const editor = vscode.window.activeTextEditor;
-
-        // Check if there's an active editor and if it's a GABC file
-        if (!editor || editor.document.languageId !== 'gabc') {
-            vscode.window.showInformationMessage('Please open a GABC file to see the preview.');
-            return; // Exit if not a GABC file
-        }
-
-        const gabcText = editor.document.getText();
-        const metadata = parseGabcMetadata(gabcText); // Extract metadata
-
-        // Get the URI of the currently open GABC document
-        const documentUri = editor.document.uri.toString();
-
-        // Check if a panel for this document already exists
-        let panel = activePanels.get(documentUri);
-
-        if (panel) {
-            // If the panel exists, just reveal it (bring it to the front)
-            panel.reveal(vscode.ViewColumn.Two); // Show in the second column
-        } else {
-            // If no panel exists for this document, create a new one
-            panel = vscode.window.createWebviewPanel(
-                'gabcsPreview', // Internal ID for the webview type
-                `Preview: ${editor.document.fileName}`, // Title displayed to the user
-                vscode.ViewColumn.Two, // Where to show the panel (e.g., beside the current editor)
-                {
-                    enableScripts: true // Set to true if your HTML will use JavaScript
-                }
-            );
-
-            // Store the newly created panel in our map
-            activePanels.set(documentUri, panel);
-
-            // Set up a listener for when the panel is closed by the user
-            panel.onDidDispose(() => {
-                // Remove the panel from our map when it's disposed
-                activePanels.delete(documentUri);
-            }, null, context.subscriptions);
-        }
-
-        // Update the webview's HTML content with the current GABC file's text and metadata
-        panel.webview.html = getWebviewContent(context, gabcText, metadata);
-    });
-
-    // Add the disposable (the command registration) to the extension's subscriptions.
-    // This ensures it's properly disposed of when the extension is deactivated.
-    context.subscriptions.push(disposable);
 
     // Optional: Add a listener to update the preview automatically when the GABC file changes
     vscode.workspace.onDidChangeTextDocument(event => {

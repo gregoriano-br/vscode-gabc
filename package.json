@@ -19,10 +19,6 @@
 		"url": "https://github.com/AISCGre-BR/vscode-gregorio"
 	},
 	"main": "main.js",
-	"activationEvents": [
-		"onLanguage:gabc",
-		"onCommand:gabcsviewer.showGabcsPreview"
-	],
 	"keybindings": [
 		{
 			"command": "gabc.transposeRegionUp",
@@ -171,16 +167,7 @@
 				"command": "gabc.convertTagsToLigatures",
 				"title": "Gregorio: Convert <sp> Tags to Ligatures"
 			}
-		],
-		"menus": {
-			"editor/title": [
-				{
-					"when": "resourceExtname == .gabc",
-					"command": "gabcsviewer.showGabcsPreview",
-					"group": "navigation"
-				}
-			]
-		}
+		]
 	},
 	"__metadata": {
 		"size": 49988
